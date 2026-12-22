@@ -7,16 +7,20 @@ from xml.etree import ElementTree
 
 import pytest
 
+from django.core.exceptions import ImproperlyConfigured
+
 from rdmo.core.exports import prettify_xml
 from rdmo.projects.models import Project, Snapshot
 
 from rdmo_radar.exports.renderers import RadarExportRenderer
+from rdmo_radar.exports.validation import get_radar_schema
 from rdmo_radar.factories import build_export_service, build_import_service, build_xml_export_service
 from rdmo_radar.mappings.template_framework import TEMPLATE_FRAMEWORK_MAPPING, compute_metadata, write_metadata
 from rdmo_radar.mappings.template_framework.fields import TF_FIELDS
 from rdmo_radar.mappings.template_framework.rules import compute_next_dataset_index
 from rdmo_radar.metadata.types import MappingIssue, MappingResult, PersonOrOrganization, RadarMetadata
 from rdmo_radar.metadata.xml import to_xml_payload
+from rdmo_radar.schema import SCHEMA_ENTRY_POINTS
 
 from .helpers import add_answer, add_attribute, complete_metadata, make_import
 
@@ -70,6 +74,7 @@ def test_rest_defaults_prepare_and_store_supplied_url_without_provider_settings(
     service = build_export_service(project, profile=TEMPLATE_FRAMEWORK_MAPPING, clock=lambda: 12.345)
     payload = service.compute_payload(2, 'owner@test')
     assert payload.payload['technicalMetadata']['archiveDate'] == 12345
+    assert payload.payload['technicalMetadata']['schema'] == {'key': 'RDDM', 'version': '9.3'}
     assert payload.payload['descriptiveMetadata']['title'] == 'Draft'
     assert not project.values.filter(attribute__path='project/dataset/radar_id').exists()
     url = 'https://radar-staging.example.test/radar/de/dataset/confirmed'
@@ -107,7 +112,10 @@ def test_custom_mapping_partial_and_xml_defaults_without_radar_settings(db, sett
     assert service.mapping is mapping
 
 
-def test_xml_default_output_matches_existing_renderer():
+@pytest.mark.parametrize('configure_schema', [False, True])
+def test_xml_default_output_matches_existing_renderer(settings, configure_schema):
+    if configure_schema:
+        settings.RADAR_SCHEMA_VERSION = '9.3'
     metadata = complete_metadata()
     service = build_xml_export_service(
         None,
@@ -118,6 +126,26 @@ def test_xml_default_output_matches_existing_renderer():
     xml_file = service.compute_files([0])[0]
     assert xml_file.xml_data == prettify_xml(RadarExportRenderer().render(to_xml_payload(metadata)))
     assert not xml_file.has_warnings
+
+
+@pytest.mark.parametrize('version', SCHEMA_ENTRY_POINTS)
+def test_configured_schema_matches_bundled_xsd(settings, version):
+    settings.RADAR_SCHEMA_VERSION = version
+    schema = get_radar_schema()
+    assert schema.version == version
+    assert get_radar_schema() is schema
+
+    settings.RADAR_SCHEMA_VERSION = None
+    with pytest.raises(ImproperlyConfigured, match='RADAR_SCHEMA_VERSION'):
+        get_radar_schema()
+
+
+@pytest.mark.parametrize('factory', [build_export_service, build_xml_export_service])
+@pytest.mark.parametrize('version', ['9.2', 9.3, None])
+def test_export_factory_rejects_unsupported_radar_schema_version(settings, factory, version):
+    settings.RADAR_SCHEMA_VERSION = version
+    with pytest.raises(ImproperlyConfigured, match=r"RADAR_SCHEMA_VERSION.*Supported versions.*'9\.3'"):
+        factory(None, profile=TEMPLATE_FRAMEWORK_MAPPING, reader=Mock())
 
 
 def test_import_prepares_current_values_once_and_stages_without_saving(db, django_assert_num_queries, settings):
@@ -211,6 +239,7 @@ class FalseyCallable:
 ])
 def test_explicit_overrides_preserve_falsey_objects_and_skip_unused_defaults(settings, factory, names):
     del settings.RADAR_PROVIDER
+    settings.RADAR_SCHEMA_VERSION = 'unsupported'
     overrides = {name: FalseyCallable() for name in names}
     service = factory(None, profile=TEMPLATE_FRAMEWORK_MAPPING, **overrides)
     for name, dependency in overrides.items():

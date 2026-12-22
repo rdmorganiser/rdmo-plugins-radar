@@ -1,5 +1,6 @@
 """RADAR REST serialization, independent of the XML renderer's payload format."""
 
+from ..schema import DEFAULT_RADAR_SCHEMA_VERSION, require_radar_schema_version
 from .constants import KEYWORD_ATTRIBUTES, SCHEME_URIS, to_api_value
 from .provenance import emit_bound_value, json_leaves, record_binding
 from .types import Affiliation, FundingReference, GeoLocation, PersonOrOrganization, RadarMetadata, Software, as_keyword
@@ -10,16 +11,18 @@ def compute_radar_payload(
     *,
     responsible_email: str,
     timestamp: int,
+    schema_version: str = DEFAULT_RADAR_SCHEMA_VERSION,
     record_output=None,
 ) -> dict:
     """Build the RADAR request with an explicit millisecond timestamp, independent of a request/session."""
+    schema_version = require_radar_schema_version(schema_version)
     payload = {
         'technicalMetadata': {
             'retentionPeriod': 10,
             'archiveDate': timestamp,
             'publishDate': timestamp,
             'responsibleEmail': responsible_email,
-            'schema': {'key': 'RDDM', 'version': '9.3'},
+            'schema': {'key': 'RDDM', 'version': schema_version},
         },
         'descriptiveMetadata': to_api_payload(metadata, record_output=record_output),
     }
@@ -29,6 +32,8 @@ def compute_radar_payload(
                 reason = 'Export responsible email'
             elif path.endswith('Date'):
                 reason = 'Export clock in milliseconds'
+            elif path == '/technicalMetadata/schema/version':
+                reason = 'RADAR schema version'
             else:
                 reason = 'RADAR technical default'
             record_binding(record_output, f'$technical{path}', path, value, reason)

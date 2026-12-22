@@ -35,6 +35,11 @@ normal RDMO class registration; see the [README](../README.md#mapping-selection)
 
 ## Request flows
 
+The export factories bind the configured `RADAR_SCHEMA_VERSION` to the built-in REST serializer and XML
+validator. To bump the default, register the official XSD in `rdmo_radar/schema.py`, review the REST and XML
+adapters against the new contract, update the contract fixtures, and set `DEFAULT_RADAR_SCHEMA_VERSION`.
+The schema tests compare each registered version with the declared version of its bundled XSD.
+
 **XML export:** RDMO dispatches the registered plugin with a project or snapshot. The adapter resolves
 `snapshot.project` when necessary, prepares the XML service, and converts its file results into translated
 warnings or a ZIP. Missing metadata, mapping issues, and schema violations allow an explicit download.

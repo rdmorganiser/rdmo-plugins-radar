@@ -6,6 +6,7 @@ from .exceptions import UnsupportedImportMapping
 from .mappings import require_mapping
 from .metadata.api import compute_radar_payload
 from .metadata.xml import parse_xml, to_xml_payload
+from .schema import get_configured_radar_schema_version
 from .services import RadarExportService, RadarImportService, RadarXmlExportService
 
 _UNSET = object()
@@ -44,15 +45,15 @@ def build_export_service(
 ):
     """Build from an explicit profile; supplied operation dependencies take precedence."""
     require_mapping(profile)
+    trace_serializer = collect_mapping and serializer is None
+    if serializer is None:
+        serializer = partial(compute_radar_payload, schema_version=get_configured_radar_schema_version())
     if reader is None:
         reader = profile.build_reader(project, snapshot=snapshot)
     if mapping is None:
         mapping = profile.compute_metadata
     if collect_mapping:
         reader, mapping = _with_provenance(reader, mapping)
-    trace_serializer = collect_mapping and serializer is None
-    if serializer is None:
-        serializer = compute_radar_payload
     if writer is _UNSET:
         writer = partial(profile.store_result, project) if profile.store_result is not None else None
     kwargs = {} if clock is None else {'clock': clock}
@@ -72,6 +73,10 @@ def build_xml_export_service(
     collect_mapping=False,
 ):
     require_mapping(profile)
+    if validator is None:
+        from .exports.validation import get_radar_validation_errors
+
+        validator = partial(get_radar_validation_errors, schema_version=get_configured_radar_schema_version())
     if reader is None:
         reader = profile.build_reader(project, snapshot=snapshot)
     if mapping is None:
@@ -89,10 +94,6 @@ def build_xml_export_service(
         def renderer(payload):
             return prettify_xml(RadarExportRenderer().render(payload))
 
-    if validator is None:
-        from .exports.validation import get_radar_validation_errors
-
-        validator = get_radar_validation_errors
     return RadarXmlExportService(reader, mapping, serializer, renderer, validator, trace_serializer=trace_serializer)
 
 

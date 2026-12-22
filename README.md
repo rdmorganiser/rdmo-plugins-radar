@@ -36,6 +36,17 @@ PROJECT_EXPORTS += [
 ]
 ```
 
+The optional `RADAR_SCHEMA_VERSION` setting selects the RDDM version for both built-in REST providers and
+the bundled schema used to validate downloaded XML. Set it in `config/settings/local.py`.
+
+```python
+RADAR_SCHEMA_VERSION = '9.3'
+```
+
+`'9.3'` is the default and the only supported value in this release. Use a string. Unsupported values raise
+a Django configuration error when the built-in export is prepared. RDMO imports accept RADAR XML through
+the existing namespace-based parser.
+
 For direct exports an *App* has to be registered with RADAR. Please contact RADAR support for the necessary steps.
 Configure the OAuth callback as `redirect_uri`; the credentials provider derives the tenant root URL required by
 RADAR from this value:
@@ -481,6 +492,7 @@ Save this example as `example_rdmo_plugin/exports.py`:
 import time
 
 from rdmo_radar.exports import RadarProjectExportProvider
+from rdmo_radar.schema import get_configured_radar_schema_version
 
 
 class ExampleRadarExportProvider(RadarProjectExportProvider):
@@ -493,7 +505,7 @@ class ExampleRadarExportProvider(RadarProjectExportProvider):
                 'archiveDate': timestamp,
                 'publishDate': timestamp,
                 'responsibleEmail': self.request.user.email,
-                'schema': {'key': 'RDDM', 'version': '9.3'},
+                'schema': {'key': 'RDDM', 'version': get_configured_radar_schema_version()},
             },
             'descriptiveMetadata': {
                 'title': (
@@ -651,12 +663,13 @@ Usage
 The plugins appear as export/import options on the RDMO project overview.
 
 The export provider fetches the available RADAR workspaces, and then lets the user choose
-which dataset should be created in which workspace. The plugin creates a PENDING RADAR dataset using RDDM 9.3.
+which dataset should be created in which workspace. The plugin creates a PENDING RADAR dataset using
+`RADAR_SCHEMA_VERSION`.
 Incomplete descriptive metadata is accepted at this stage and can be completed in the RADAR interface before the
 dataset is archived or published. The actual data can also be uploaded through the RADAR interface.
 
-The downloadable RADAR XML export also targets RDDM 9.3. Every generated XML file is checked against the bundled
-official schema. Valid exports download immediately. If required metadata is missing or the XML violates the schema,
+The downloadable RADAR XML export validates each file against the bundled XSD for `RADAR_SCHEMA_VERSION`.
+Valid exports download immediately. If required metadata is missing or the XML violates the schema,
 RDMO shows the warnings per file and lets the user download the ZIP anyway for testing with RADAR. Only errors that
 prevent XML generation block the download.
 
@@ -715,7 +728,7 @@ are reported without staging. This plugin default is independent of Django's `DE
 See [the architecture documentation](docs/architecture.md) for service customization and verification.
 
 For diagnostics, RADAR administrators can use the API endpoints
-`GET /radar/api/datasets/{id}/metadata/validate` and `GET /radar/api/schemas/{contractId}/RDDM/9.3`. The plugin does
+`GET /radar/api/datasets/{id}/metadata/validate` and `GET /radar/api/schemas/{contractId}/RDDM/{version}`. The plugin does
 not call either endpoint during a normal direct export because newly created drafts are intentionally allowed to be
 incomplete.
 

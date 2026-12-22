@@ -896,7 +896,8 @@ def test_invalid_export_form_does_not_call_client(monkeypatch):
 
 
 @pytest.mark.parametrize('provider_class', [RadarCredentialsExportProvider, RadarExportProvider])
-def test_direct_export_uses_rddm_9_3_and_millisecond_timestamps(monkeypatch, provider_class):
+def test_direct_export_uses_configured_rddm_9_3_and_millisecond_timestamps(settings, provider_class):
+    settings.RADAR_SCHEMA_VERSION = '9.3'
     provider = make_provider(provider_class=provider_class)
     provider.get_service().clock = lambda: 1_725_000_000.123
     provider.get_service().mapping = lambda context: MappingResult(RadarMetadata(title='Draft dataset'))
@@ -1169,7 +1170,7 @@ def test_validation_returns_all_unique_schema_errors(monkeypatch):
         SimpleNamespace(reason='First problem'),
     ]
     schema = SimpleNamespace(iter_errors=lambda xml_data: errors_from_schema)
-    monkeypatch.setattr('rdmo_radar.exports.validation.get_radar_schema', lambda: schema)
+    monkeypatch.setattr('rdmo_radar.exports.validation.get_radar_schema', lambda *, schema_version: schema)
 
     errors = get_radar_validation_errors(b'<xml/>')
 
