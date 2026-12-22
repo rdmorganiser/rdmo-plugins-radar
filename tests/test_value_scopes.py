@@ -35,6 +35,7 @@ from .helpers import (
     add_answer,
     add_attribute,
     add_namespaced_attribute,
+    dataset_creator_mapping,
     export_for,
     read_metadata,
     template_framework_context,
@@ -188,11 +189,12 @@ def test_multiple_questionset_levels_use_outermost_first_coordinates(scope_proje
     # A non-collection intermediate coordinate must be zero.
     add_answer(scope_project, 'project/dataset/creator/given_name', 'Wrong middle', set_prefix='1|2|3')
     export = export_for(scope_project)
+    service = build_xml_export_service(scope_project, profile=dataset_creator_mapping(), collect_mapping=True)
     for dataset in (1, 10):
-        assert [creator.given_name for creator in read_metadata(export, dataset).metadata.creators] == [
+        result = service.mapping(service.reader(dataset))
+        assert [creator.given_name for creator in result.metadata.creators] == [
             f'Person {dataset}-3', f'Person {dataset}-7',
         ]
-    service = build_xml_export_service(scope_project, profile=TEMPLATE_FRAMEWORK_MAPPING, collect_mapping=True)
     datasets = export.get_datasets()
     with django_assert_num_queries(0):
         files = service.compute_files(datasets)

@@ -53,6 +53,7 @@ from .helpers import (
     add_answer,
     add_data_management_role,
     add_namespaced_attribute,
+    add_partner_role,
     complete_metadata,
     export_for,
     make_data_management_mapping,
@@ -94,9 +95,10 @@ def traced_project(db):
     language = add_answer(project, 'project/dataset/language', '', set_index=1)
     language.option = option
     language.save()
-    add_answer(project, 'project/dataset/creator/given_name', 'Jane', set_prefix='1', set_index=2)
-    add_answer(project, 'project/dataset/creator/family_name', 'Doe', set_prefix='1', set_index=2)
-    add_answer(project, 'project/dataset/creator/affiliation', 'University', set_prefix='1', set_index=2)
+    add_partner_role(project, set_prefix='1', set_index=2)
+    add_answer(project, 'project/partner/given_name', 'Jane', set_prefix='1', set_index=2)
+    add_answer(project, 'project/partner/family_name', 'Doe', set_prefix='1', set_index=2)
+    add_answer(project, 'project/partner/ror', 'University', set_index=1)
     add_answer(project, 'project/dataset/creator/name', 'Other creator', set_prefix='10')
     add_answer(project, 'project/funder/name', 'Shared funder', set_index=7)
     add_answer(project, 'project/funder/grant_nr', 'GRANT-7', set_index=7)
@@ -144,7 +146,7 @@ def test_trace_matches_output_without_extra_value_queries_or_different_metadata(
     creator = next(row for row in rows if row.field == 'creators[0].name' and row.output_path)
     assert creator.outcome == 'defaulted'
     assert creator.output_value == 'Doe, Jane'
-    assert {source.value.text for source in creator.sources} == {'Jane', 'Doe'}
+    assert {source.value.text for source in creator.sources} == {'Jane', 'Doe', ''}
     assert {source.value.set_prefix for source in creator.sources} == {'1'}
     assert not any(getattr(source.value, 'text', '') == 'Other creator' for row in rows for source in row.sources)
     funder = next(row for row in rows if row.field == 'funding_references[0].funder_name' and row.output_path)
@@ -601,15 +603,18 @@ def test_inline_source_fields_follow_real_payload_indices_without_extra_queries(
                      if row['value'].attribute.path == 'project/dataset/title')
         assert title['radar_fields'] == ['descriptiveMetadata.title']
     given_name = next(row for row in first['source_answers']
-                      if row['value'].attribute.path == 'project/dataset/creator/given_name')
+                      if row['value'].attribute.path == 'project/partner/given_name')
     assert set(given_name['radar_fields']) == {
         'descriptiveMetadata.creators.creator[0].creatorName',
         'descriptiveMetadata.creators.creator[0].givenName',
         'descriptiveMetadata.creators.creator[0].nameType',
+        'descriptiveMetadata.contributors.contributor[0].contributorName',
+        'descriptiveMetadata.contributors.contributor[0].givenName',
+        'descriptiveMetadata.contributors.contributor[0].nameType',
     }
     other = next(row for row in tenth['source_answers']
                  if row['value'].attribute.path == 'project/dataset/creator/name')
-    assert other['radar_fields'] == ['descriptiveMetadata.creators.creator[0].creatorName']
+    assert other['radar_fields'] == []
     assert other['value'].text == 'Other creator'
     content = render_to_string('plugins/exports_radar_source_answers.html', {
         'source_answers': [given_name], 'mapping_available': True,

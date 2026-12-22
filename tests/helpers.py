@@ -13,7 +13,13 @@ from rdmo_radar.exports.exports import RadarTemplateFrameworkExport as RadarExpo
 from rdmo_radar.factories import build_export_service, build_xml_export_service
 from rdmo_radar.mappings import ExportDataset
 from rdmo_radar.mappings.template_framework import TEMPLATE_FRAMEWORK_MAPPING
-from rdmo_radar.mappings.template_framework.fields import TF_FIELDS, read_contributors
+from rdmo_radar.mappings.template_framework.fields import (
+    CREATOR,
+    OWNER,
+    TF_FIELDS,
+    _preferred_people,
+    read_contributors,
+)
 from rdmo_radar.mappings.template_framework.rules import (
     ATTRIBUTE_TO_RADAR_FIELDS,
     DEFAULT_URI_PREFIX,
@@ -181,6 +187,18 @@ def configure_service(export, reader=None):
 def make_tf_mapping(**readers):
     fields = replace(TF_FIELDS, readers={**TF_FIELDS.readers, **readers})
     return replace(TEMPLATE_FRAMEWORK_MAPPING, compute_metadata=partial(compose_metadata, fields=fields))
+
+
+def dataset_creator_mapping():
+    """Exercise the earlier dataset-specific source convention as an explicit override."""
+    return make_tf_mapping(creators=partial(_preferred_people, preferred=OWNER, legacy=CREATOR))
+
+
+def add_partner_role(project, **kwargs):
+    option, _ = Option.objects.get_or_create(
+        uri_prefix='https://rdmo.nfdi4chem.de/terms', uri_path='crt06', defaults={'text_lang1': 'Data creation'},
+    )
+    return add_answer(project, 'project/partner/role', '', option=option, **kwargs)
 
 
 def make_data_management_project():

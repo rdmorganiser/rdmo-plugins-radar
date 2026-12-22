@@ -35,6 +35,7 @@ from rdmo_radar.metadata.xml import parse_xml, to_xml_payload
 
 from .helpers import (
     add_answer,
+    add_partner_role,
     complete_metadata,
     make_data_management_project,
     make_export,
@@ -97,8 +98,9 @@ def test_only_confirmed_dataset_paths_are_read(db):
 
 def test_creator_name_is_derived_from_structured_parts(db):
     export = make_export()
-    add_answer(export.project, 'project/dataset/creator/given_name', 'Jane', set_prefix='0')
-    add_answer(export.project, 'project/dataset/creator/family_name', 'Doe', set_prefix='0')
+    add_partner_role(export.project, set_prefix='0')
+    add_answer(export.project, 'project/partner/given_name', 'Jane', set_prefix='0')
+    add_answer(export.project, 'project/partner/family_name', 'Doe', set_prefix='0')
     result = compute_metadata(export.get_service().reader(0))
     metadata = result.metadata
     assert metadata.creators[0].name == 'Doe, Jane'

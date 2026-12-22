@@ -102,3 +102,8 @@ PID_SYSTEM_OPTIONS = {
     'https://dmp.service.base4nfdi.de/terms/options/pid17': 'URN',
     'https://dmp.service.base4nfdi.de/terms/options/pid18': None,
 }
+
+# These Options belong to two namespaces, even within the same OptionSet.
+DATA_MANAGEMENT_CREATOR = 'https://dmp.service.base4nfdi.de/terms/options/dr06'
+PARTNER_CREATOR = 'https://rdmo.nfdi4chem.de/terms/options/crt06'
+DATA_PUBLISHER = 'https://rdmo.nfdi4chem.de/terms/options/dr09'

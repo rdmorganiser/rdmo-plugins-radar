@@ -31,7 +31,15 @@ from rdmo_radar.mappings import ExportDataset
 from rdmo_radar.mappings.template_framework.vocabulary import APIVocabulary, XMLVocabulary
 from rdmo_radar.metadata.types import MappingResult, RadarMetadata
 
-from .helpers import add_answer, complete_metadata, configure_service, dataset_payload, make_export, read_metadata
+from .helpers import (
+    add_answer,
+    add_partner_role,
+    complete_metadata,
+    configure_service,
+    dataset_payload,
+    make_export,
+    read_metadata,
+)
 
 
 def http_error(status):
@@ -963,8 +971,9 @@ def test_api_and_xml_mappings_are_kept_separate():
 
 def test_compute_metadata_keeps_primary_structured_name(db):
     export = make_export()
+    add_partner_role(export.project, set_prefix='0')
     for part, value in [('name', 'Doe, Jane'), ('given_name', 'Jane'), ('family_name', 'Doe')]:
-        add_answer(export.project, f'project/dataset/creator/{part}', value, set_prefix='0')
+        add_answer(export.project, f'project/partner/{part}', value, set_prefix='0')
     name = read_metadata(export, 0).metadata.creators[0]
     assert name.name == 'Doe, Jane'
     assert name.given_name == 'Jane'

@@ -5,6 +5,15 @@ from ...metadata.values import coordinates, get_scoped_values, matches_placement
 # Attributes used to discover dataset records and constrain their collection scope.
 DATASET_ATTRIBUTES = ('project/dataset/id', 'project/dataset/title')
 
+SHARED_ANSWERS = {
+    'project/data_management/name', 'project/data_management/orcid', 'project/data_management/role',
+    'project/partner/name', 'project/partner/given_name', 'project/partner/family_name',
+    'project/partner/orcid', 'project/partner/ror', 'project/partner/role',
+    'project/research_question/keywords', 'project/research_question/keywords/gnd',
+    'project/research_question/keywords/wikidata', 'project/research_question/keywords/other',
+    'project/research_question/keywords/ts',
+}
+
 DEFAULT_URI_PREFIX = 'https://rdmorganiser.github.io/terms/'
 
 # Attribute paths to RADAR field names in diagnostics; this does not validate scalar values.
@@ -12,6 +21,11 @@ ATTRIBUTE_TO_RADAR_FIELDS = {
     'project/dataset/title': 'title',
     'project/dataset/id': 'title',
     'project/dataset/description': 'resource',
+    'project/dataset/creation_date': 'productionYear',
+    'project/dataset/metadata/search_keywords': 'keywords',
+    'project/research_question/keywords/other': 'keywords',
+    'project/research_question/keywords/ts': 'keywords',
+    'project/research_question/keywords/wikidata': 'keywords',
     'project/dataset/pids/system': 'identifier.identifierType',
     'project/dataset/data_publication_pid': 'identifier',
     'project/dataset/language': 'language',
@@ -77,6 +91,14 @@ def select_template_framework_values(context, key):
             )
         ]
     attribute_values = attribute_values_map.get(key, ())
+    if key.path in SHARED_ANSWERS:
+        # Unplaced shared answers must also appear in each dataset's source preview.
+        return list(attribute_values)
+    if key.path.startswith(('project/dataset/alternate_identifier/', 'project/dataset/related_identifier/')):
+        # A scalar question lives on the dataset itself, a repeated set one level below.
+        parent = tuple(context.dataset_prefix.split('|')) if context.dataset_prefix else ()
+        dataset = (*parent, str(context.set_index))
+        return [value for value in attribute_values if coordinates(value)[:len(dataset)] == dataset]
     if key.path.startswith(('project/dataset/creator/', 'project/dataset/owner/')):
         set_prefix = (
             f'{context.dataset_prefix}|{context.set_index}' if context.dataset_prefix else str(context.set_index)

@@ -31,6 +31,7 @@ from .helpers import (
     add_data_management_role,
     add_namespaced_attribute,
     complete_metadata,
+    dataset_creator_mapping,
     make_data_management_mapping,
     make_data_management_project,
 )
@@ -181,6 +182,10 @@ def test_appended_dataset_keywords_follow_nested_catalog_coordinates(project):
     assert service.mapping(service.reader(selected)).metadata.keywords == ['Shared', 'Selected']
 
 
+def dataset_creator_metadata(project, **kwargs):
+    return metadata(project, mapping=dataset_creator_mapping().compute_metadata, **kwargs)
+
+
 def test_owner_preference_nested_affiliation_and_dataset_isolation(project):
     for suffix, text in (('given_name', 'Jane'), ('family_name', 'Doe'), ('orcid', ORCID)):
         add_answer(project, f'project/dataset/owner/{suffix}', text, set_prefix='2', set_index=3)
@@ -192,7 +197,7 @@ def test_owner_preference_nested_affiliation_and_dataset_isolation(project):
     add_answer(project, 'project/dataset/owner/name', 'Unrelated owner', set_prefix='20', set_index=3)
     add_answer(project, 'project/dataset/creator/name', 'Legacy creator', set_prefix='2')
     add_answer(project, 'project/coordination/organization', 'Coordination institute')
-    result = metadata(project)
+    result = dataset_creator_metadata(project)
     assert len(result.metadata.creators) == 1
     creator = result.metadata.creators[0]
     assert (creator.name, creator.given_name, creator.family_name) == ('Doe, Jane', 'Jane', 'Doe')
@@ -203,7 +208,7 @@ def test_owner_preference_nested_affiliation_and_dataset_isolation(project):
 
 def test_legacy_creator_fallback(project):
     add_answer(project, 'project/dataset/creator/name', 'Legacy creator', set_prefix='2')
-    result = metadata(project).metadata
+    result = dataset_creator_metadata(project).metadata
     assert [person.name for person in result.creators] == ['Legacy creator']
 
 
@@ -221,8 +226,8 @@ def test_inferred_creator_type_records_evidence_and_only_final_identifier_mappin
     if kind in ('ror', 'orcid'):
         # The same identity in a dedicated field must contribute evidence once.
         add_answer(project, f'{base}/{kind}', ROR if kind == 'ror' else ORCID, set_prefix='2')
-    plain = metadata(project).metadata
-    traced = metadata(project, collect_mapping=True)
+    plain = dataset_creator_metadata(project).metadata
+    traced = dataset_creator_metadata(project, collect_mapping=True)
     assert traced.metadata == plain
     creator = traced.metadata.creators[0]
     assert creator.name_type == ('Organizational' if kind == 'ror' else 'Personal')
@@ -265,7 +270,9 @@ def test_incorrect_rights_holder_path_never_supplies_export_or_provenance(projec
 
 
 def test_publisher_and_rights_holder_provider_identity(project):
-    add_answer(project, 'project/dataset/curation/responsible_person/name', orcid_display(),
+    option = Option.objects.create(uri_prefix='https://rdmo.nfdi4chem.de/terms', uri_path='dr09')
+    add_answer(project, 'project/data_management/role', 'RADAR', option=option, set_index=2)
+    add_answer(project, 'project/data_management/name', orcid_display(),
                external_id=ORCID, set_index=2)
     add_answer(project, 'project/dataset/ipr/rightsholder', ror_display(), external_id='0387prb75', set_index=2)
     incorrect_path = 'project/dataset/sharing/rights_holder'
@@ -285,7 +292,7 @@ def test_responsibility_options_and_boolean_rights_are_not_names(project):
     add_answer(project, 'project/dataset/ipr/owner/name', 'Yes', set_index=2)
     result = metadata(project)
     assert result.metadata.publishers == result.metadata.rights_holders == []
-    assert any('not an entity name' in issue.reason for issue in result.issues)
+    assert not result.issues
 
 
 def test_funders_split_names_and_ids_without_crossing_grants(project):
@@ -348,7 +355,7 @@ def test_identifier_only_new_family_does_not_hide_legacy_names(project):
     add_answer(project, 'project/dataset/creator/name', 'Legacy', set_prefix='2')
     add_answer(project, 'project/contributor/role', 'DataCurator')
     add_answer(project, 'project/partner/name', 'Legacy contributor')
-    result = metadata(project)
+    result = dataset_creator_metadata(project)
     assert [person.name for person in result.metadata.creators] == ['Legacy']
     assert [person.name for person in result.metadata.contributors] == ['Legacy contributor']
     assert sum('Identifier/type-only' in issue.reason for issue in result.issues) == 2
@@ -362,7 +369,7 @@ def test_identifier_only_new_family_does_not_hide_legacy_names(project):
 def test_disputed_identity_is_not_restored_from_another_field(project, text, external_id, explicit_id):
     add_answer(project, 'project/dataset/owner/name', text, external_id=external_id, set_prefix='2')
     add_answer(project, 'project/dataset/owner/orcid', explicit_id, set_prefix='2')
-    result = metadata(project)
+    result = dataset_creator_metadata(project)
     assert result.metadata.creators[0].identifiers == []
     assert any('Conflicting entity identifiers' in issue.reason for issue in result.issues)
 
@@ -435,7 +442,7 @@ def test_catalog_owner_affiliation_with_intervening_noncollection_level(project)
     add_answer(project, 'project/dataset/owner/organization/name/identifier/value', ROR, set_prefix='2|3|7')
     add_answer(project, 'project/dataset/owner/organization/name/identifier/type', 'ROR', set_prefix='2|3|7')
     add_answer(project, 'project/dataset/owner/name', 'Other dataset owner', set_prefix='20', set_index=3)
-    person = metadata(project).metadata.creators[0]
+    person = dataset_creator_metadata(project).metadata.creators[0]
     assert person.name == 'Jane'
     assert person.affiliations == [Affiliation('Institute', ROR, 'ROR')]
 
@@ -449,7 +456,7 @@ def test_nested_owner_identifier_does_not_create_an_orphan_person(project):
     add_answer(project, 'project/dataset/id', 'Dataset two', set_index=2)
     add_answer(project, 'project/dataset/owner/name', 'Jane', set_prefix='2', set_index=3)
     add_answer(project, 'project/dataset/owner/orcid', ORCID, set_prefix='2|3')
-    result = metadata(project)
+    result = dataset_creator_metadata(project)
     assert len(result.metadata.creators) == 1
     assert result.metadata.creators[0].identifiers == [Identifier(ORCID, 'ORCID')]
     assert result.issues == ()
@@ -461,7 +468,7 @@ def test_ambiguous_preferred_attribute_does_not_enable_legacy_fallback(project):
         attribute = add_namespaced_attribute(path, namespace)
         project.values.create(attribute=attribute, text='Owner', set_prefix='2')
     add_answer(project, 'project/dataset/creator/name', 'Legacy', set_prefix='2')
-    result = metadata(project)
+    result = dataset_creator_metadata(project)
     assert result.metadata.creators == []
     assert any('Ambiguous Attribute' in issue.reason for issue in result.issues)
 

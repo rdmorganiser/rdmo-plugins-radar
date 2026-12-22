@@ -41,8 +41,10 @@ from .crosswalks import (
     SOFTWARE_REQUIREMENT,
     SUBJECT_OPTIONS,
 )
+from .dataset_readers import read_identifiers, read_production_year
 from .dataset_writers import LANGUAGE_PATH, RIGHTS_HOLDER_PATH
 from .people_writers import merge_contributors, merge_funding, write_creators
+from .responsibilities import read_responsibilities
 from .vocabulary import XMLVocabulary
 
 # Optional confirmed software Attributes. None retains the usage-requirement reader.
@@ -53,6 +55,9 @@ RESOURCE_TYPE_PATH = None
 PROJECT_KEYWORD_SOURCES = (
     (Source('project/research_question/keywords', 'project'), None),
     (Source('project/research_question/keywords/gnd', 'project'), GND),
+    (Source('project/research_question/keywords/wikidata', 'project'), 'Wikidata'),
+    (Source('project/research_question/keywords/other', 'project'), None),
+    (Source('project/research_question/keywords/ts', 'project'), 'Terminology'),
 )
 
 
@@ -314,10 +319,13 @@ def read_geo_locations(context, *, target):
 TF_FIELDS = FieldMapping(
     readers={
         'identifier': read_identifier,
+        'production_year': read_production_year,
+        'alternate_identifiers': read_identifiers,
+        'related_identifiers': partial(read_identifiers, related=True),
         'title': read_title,
         'additional_titles': read_additional_titles,
-        'keywords': keyword_reader(),
-        'publishers': partial(read_names, source=Source('project/dataset/curation/responsible_person/name')),
+        'keywords': keyword_reader(dataset_sources=((Source('project/dataset/metadata/search_keywords'), None),)),
+        'publishers': read_responsibilities,
         'language': partial(read_language, source=Source(LANGUAGE_PATH), option_map=XMLVocabulary.language_options),
         'subject_areas': partial(
             read_subjects,
@@ -350,7 +358,7 @@ TF_FIELDS = FieldMapping(
             option_map=XMLVocabulary.controlled_rights_options,
         ),
         'rights_holders': partial(read_names, source=Source(RIGHTS_HOLDER_PATH)),
-        'creators': partial(_preferred_people, preferred=OWNER, legacy=CREATOR),
+        'creators': read_responsibilities,
         'contributors': read_contributors,
         'funding_references': partial(read_funding, sources=FUNDING),
     },

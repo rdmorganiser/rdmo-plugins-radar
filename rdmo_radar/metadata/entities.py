@@ -3,8 +3,11 @@ from .normalization import normalize_answer
 from .types import PersonOrOrganization
 
 
-def normalized_answers(context, path, target, *, scheme=None, normalizer=normalize_answer):
+def normalized_answers(context, path, target, *, scheme=None, normalizer=normalize_answer, skip_boolean=False):
     for value in context.get_values(path):
+        if skip_boolean and value.value_type == 'boolean':
+            context.record_mapping(target, sources=(value,), outcome='skipped', reason='Boolean keyword answer ignored')
+            continue
         if value.option is not None:
             context.warn(target, path, 'An Option or responsibility selection is not an entity name')
             context.record_mapping(target, sources=(value,), outcome='skipped', reason='Option is not an entity name')

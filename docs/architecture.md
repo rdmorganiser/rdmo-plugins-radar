@@ -19,7 +19,7 @@ integration is deferred; previous backend checks do not establish frontend suppo
 | `services.py` | Prepare REST payloads, generate XML files, and coordinate parsing with import mapping. |
 | `metadata/builder.py`, `metadata/importer.py` | Compose independently replaceable read/write mappings. |
 | `metadata/fields/` | Reusable scalar and compound field getters/writers, immutable source/destination specifications, and callable contracts. |
-| `metadata/normalization.py`, `metadata/entities.py`, `metadata/fields/keywords.py` | Normalize supported provider displays without I/O; read names and free-text/GND keywords with native Value provenance. |
+| `metadata/normalization.py`, `metadata/entities.py`, `metadata/fields/keywords.py` | Normalize supported provider displays without I/O; read names, free text and linked terms with native Value provenance. |
 | `metadata/pids.py` | Own reusable ORCID/ROR/GND schemes and offline detection of validated resolver URLs; field readers decide which identities are supported. |
 | `metadata/languages.py` | Keep the pure static language-name/code normalizer; TF Option identities belong to its profile. |
 | `metadata/values.py` | Prepare native Values/catalog placements, match coordinates, and provide shared answer helpers. |
@@ -365,18 +365,21 @@ Reusable field strategies belong in `metadata.fields`; confirmed-result persiste
 ### Template Framework profile
 
 `mappings/template_framework/` owns TF Attribute paths, profile-specific Option and workbook crosswalks,
-owner/creator and contributor/partner priority, role defaults, collection conventions, import allocation,
+creator and publisher roles, contributor/partner priority, collection conventions, import allocation,
 conservative merge policies, and RADAR-result destinations. Its RADAR vocabulary uses independent copies
 of the common tables. `TF_FIELDS` assembles every supported export and import field using the same callback
 contracts. Its profile-specific `write_metadata()` convenience function prepares a TF context and delegates
 to the generic import composer.
 
-TF keeps the reviewed 27 October 2026 source mapping. Rights-holder export/import uses only
+The [December 2026 mapping](metadata-mapping.md#december-2026-catalog-requirements)
+uses project responsibilities to select creators and publishers. Dataset readers derive
+production years and group alternate and related identifiers by answer coordinates.
+Creator import still targets dataset fields. Rights-holder export/import uses only
 `project/dataset/ipr/rightsholder`. Language source selection is explicitly bound in `TF_FIELDS`; the
 pure language vocabulary accepts the twelve documented European languages and emits schema-valid codes.
 Provider answers retain ORCID/ROR/GND identities with clean names. Funding separates funder names and IDs;
 the TF funder set marker remains a marker. Coordination organisations require an explicit creator decision.
-TS4NFDI support remains deferred.
+Wikidata and terminology-service keywords retain available term URIs without a remote lookup.
 
 ### Mapping profiles and datasets
 

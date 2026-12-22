@@ -355,11 +355,13 @@ can customize discovery, scoping, imports, and persistence through the existing
 
 ### Typed metadata and Template Framework overrides
 
-The TF mapping supports the reviewed 27 October 2026 Attribute paths for dataset owners, their
-affiliations, named publishers, rights holders and structured contributors. Existing creator/partner
-paths remain fallbacks. Rights-holder export and import use only `project/dataset/ipr/rightsholder`.
-See the [source audit](docs/metadata-mapping.md#27-october-2026-attribute-audit)
-for source priority, optional future Attributes and fields still awaiting semantic decisions.
+The December 2026 TF export selects project creators and publishers by responsibility.
+Dataset owner, creator and curation answers no longer supply these fields by default.
+Creator imports still write dataset creator answers, so re-export requires matching
+project roles or a custom reader. Partner fallback for contributors is unchanged.
+Rights-holder export and import use only `project/dataset/ipr/rightsholder`.
+See [TF catalog requirements](docs/metadata-mapping.md#december-2026-catalog-requirements)
+for the role Options, creation periods, keyword sources and additional identifiers.
 
 Dataset language answers can contain names such as `Deutsch`, `English` or `Dänisch`, two-/three-letter
 codes, or supported controlled Options. The initial 12-language selection and aliases are listed in the
@@ -372,7 +374,7 @@ Free-text keyword strings remain supported. Custom mappings can also supply
 `Keyword('Term', keyword_scheme='GND', value_uri='https://d-nb.info/gnd/4079154-3')`,
 `Identifier(value, identifier_type, scheme_uri=...)` and
 `Affiliation(name, identifier, identifier_scheme, scheme_uri=...)` from `rdmo_radar.metadata.types`.
-Standard ORCID/ROR and GND keyword scheme URIs are supplied when omitted. TS4NFDI integration is deferred.
+Standard ORCID/ROR and GND keyword scheme URIs are supplied when omitted. Wikidata and terminology-service keywords retain available term URIs under the `Other` scheme.
 
 All fields use the same configuration pattern. A `FieldMapping` holds independent reader and writer
 callbacks keyed by canonical `RadarMetadata` field names. A reader receives `(context, *, target)`; a
