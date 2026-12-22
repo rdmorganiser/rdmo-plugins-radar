@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rdmo xmlns:dc="http://purl.org/dc/elements/1.1/" created="2026-10-29T21:22:00.107056+01:00" required="2.1.0" version="2.5.2">
+<rdmo xmlns:dc="http://purl.org/dc/elements/1.1/" created="2026-12-22T11:15:16.126830+01:00" required="2.1.0" version="2.5.2">
 	<catalog dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/questions/dmp4nfdi/v2-0-0">
 		<uri_prefix>https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog</uri_prefix>
 		<uri_path>dmp4nfdi/v2-0-0</uri_path>
@@ -727,7 +727,7 @@
 		<uri_prefix>https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog</uri_prefix>
 		<uri_path>dmp4nfdi/v2-0-0/DMP/Dataset/rdadmp_keyword</uri_path>
 		<dc:comment/>
-		<attribute dc:uri="https://rdmorganiser.github.io/terms/domain/project/research_question/keywords"/>
+		<attribute dc:uri="https://rdmorganiser.github.io/terms/domain/project/research_question/keywords/gnd"/>
 		<is_collection>True</is_collection>
 		<is_optional>False</is_optional>
 		<help lang="en"/>
@@ -740,16 +740,25 @@
 		<verbose_name lang="de">Schlagwort</verbose_name>
 		<default_option/>
 		<default_external_id/>
-		<widget_type>text</widget_type>
-		<value_type>text</value_type>
+		<widget_type>select</widget_type>
+		<value_type>option</value_type>
 		<maximum/>
 		<minimum/>
 		<step/>
 		<unit/>
 		<width>4</width>
-		<optionsets/>
+		<optionsets>
+			<optionset dc:uri="https://rdmo.nfdi4ing.de/terms/options/rdmo-plugins_gnd/keywords"/>
+		</optionsets>
 		<conditions/>
 	</question>
+	<attribute dc:uri="https://rdmorganiser.github.io/terms/domain/project/research_question/keywords/gnd">
+		<uri_prefix>https://rdmorganiser.github.io/terms</uri_prefix>
+		<key>gnd</key>
+		<path>project/research_question/keywords/gnd</path>
+		<dc:comment>controlled keywords taken out of the Gemeinsame Normdatei (GND)</dc:comment>
+		<parent dc:uri="https://rdmorganiser.github.io/terms/domain/project/research_question/keywords"/>
+	</attribute>
 	<attribute dc:uri="https://rdmorganiser.github.io/terms/domain/project/research_question/keywords">
 		<uri_prefix>https://rdmorganiser.github.io/terms</uri_prefix>
 		<key>keywords</key>
@@ -757,6 +766,14 @@
 		<dc:comment/>
 		<parent dc:uri="https://rdmorganiser.github.io/terms/domain/project/research_question"/>
 	</attribute>
+	<optionset dc:uri="https://rdmo.nfdi4ing.de/terms/options/rdmo-plugins_gnd/keywords">
+		<uri_prefix>https://rdmo.nfdi4ing.de/terms</uri_prefix>
+		<uri_path>rdmo-plugins_gnd/keywords</uri_path>
+		<dc:comment/>
+		<provider_key>gnd_local_keywords</provider_key>
+		<options/>
+		<conditions/>
+	</optionset>
 	<question dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/questions/dmp4nfdi/v2-0-0/DMP/Project/rdadmp_discipline">
 		<uri_prefix>https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog</uri_prefix>
 		<uri_path>dmp4nfdi/v2-0-0/DMP/Project/rdadmp_discipline</uri_path>
@@ -1622,14 +1639,15 @@
 		<dc:comment/>
 		<provider_key/>
 		<options>
-			<option dc:uri="https://dmp.service.base4nfdi.de/terms/options/dr00" order="1"/>
-			<option dc:uri="https://dmp.service.base4nfdi.de/terms/options/dr01" order="2"/>
-			<option dc:uri="https://dmp.service.base4nfdi.de/terms/options/dr02" order="3"/>
-			<option dc:uri="https://dmp.service.base4nfdi.de/terms/options/dr03" order="4"/>
-			<option dc:uri="https://dmp.service.base4nfdi.de/terms/options/dr04" order="5"/>
-			<option dc:uri="https://dmp.service.base4nfdi.de/terms/options/dr05" order="6"/>
-			<option dc:uri="https://dmp.service.base4nfdi.de/terms/options/dr06" order="7"/>
-			<option dc:uri="https://dmp.service.base4nfdi.de/terms/options/dr07" order="8"/>
+			<option dc:uri="https://dmp.service.base4nfdi.de/terms/options/dr00" order="0"/>
+			<option dc:uri="https://dmp.service.base4nfdi.de/terms/options/dr01" order="1"/>
+			<option dc:uri="https://dmp.service.base4nfdi.de/terms/options/dr02" order="2"/>
+			<option dc:uri="https://dmp.service.base4nfdi.de/terms/options/dr03" order="3"/>
+			<option dc:uri="https://dmp.service.base4nfdi.de/terms/options/dr04" order="4"/>
+			<option dc:uri="https://dmp.service.base4nfdi.de/terms/options/dr05" order="5"/>
+			<option dc:uri="https://dmp.service.base4nfdi.de/terms/options/dr06" order="6"/>
+			<option dc:uri="https://dmp.service.base4nfdi.de/terms/options/dr07" order="7"/>
+			<option dc:uri="https://rdmo.nfdi4chem.de/terms/options/dr09" order="8"/>
 			<option dc:uri="https://dmp.service.base4nfdi.de/terms/options/dr08" order="9"/>
 		</options>
 		<conditions/>
@@ -1745,6 +1763,20 @@
 		<default_text lang="de"/>
 		<view_text lang="de"/>
 		<additional_input/>
+	</option>
+	<option dc:uri="https://rdmo.nfdi4chem.de/terms/options/dr09">
+		<uri_prefix>https://rdmo.nfdi4chem.de/terms</uri_prefix>
+		<uri_path>dr09</uri_path>
+		<dc:comment/>
+		<text lang="en">Publisher of the data; repository</text>
+		<help lang="en"/>
+		<default_text lang="en">RADAR</default_text>
+		<view_text lang="en"/>
+		<text lang="de">Datenpublizierer; Repositorium</text>
+		<help lang="de"/>
+		<default_text lang="de">RADAR</default_text>
+		<view_text lang="de"/>
+		<additional_input>text</additional_input>
 	</option>
 	<option dc:uri="https://dmp.service.base4nfdi.de/terms/options/dr08">
 		<uri_prefix>https://dmp.service.base4nfdi.de/terms</uri_prefix>
@@ -2188,7 +2220,7 @@
 		<uri_prefix>https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog</uri_prefix>
 		<uri_path>dmp4nfdi/v2-0-0/DMP/Contributor/rdadmp_role</uri_path>
 		<dc:comment/>
-		<attribute dc:uri="https://rdmorganiser.github.io/terms/domain/project/partner/name"/>
+		<attribute dc:uri="https://rdmorganiser.github.io/terms/domain/project/partner/role"/>
 		<is_collection>True</is_collection>
 		<is_optional>False</is_optional>
 		<help lang="en"/>
@@ -2213,18 +2245,27 @@
 		</optionsets>
 		<conditions/>
 	</question>
+	<attribute dc:uri="https://rdmorganiser.github.io/terms/domain/project/partner/role">
+		<uri_prefix>https://rdmorganiser.github.io/terms</uri_prefix>
+		<key>role</key>
+		<path>project/partner/role</path>
+		<dc:comment/>
+		<parent dc:uri="https://rdmorganiser.github.io/terms/domain/project/partner"/>
+	</attribute>
 	<optionset dc:uri="https://dmp.service.base4nfdi.de/terms/options/contributor_responsibility_task">
 		<uri_prefix>https://dmp.service.base4nfdi.de/terms</uri_prefix>
 		<uri_path>contributor_responsibility_task</uri_path>
 		<dc:comment/>
 		<provider_key/>
 		<options>
-			<option dc:uri="https://dmp.service.base4nfdi.de/terms/options/crt00" order="1"/>
-			<option dc:uri="https://dmp.service.base4nfdi.de/terms/options/crt01" order="2"/>
-			<option dc:uri="https://dmp.service.base4nfdi.de/terms/options/crt02" order="3"/>
-			<option dc:uri="https://dmp.service.base4nfdi.de/terms/options/crt03" order="4"/>
-			<option dc:uri="https://dmp.service.base4nfdi.de/terms/options/crt04" order="5"/>
-			<option dc:uri="https://dmp.service.base4nfdi.de/terms/options/crt05" order="6"/>
+			<option dc:uri="https://dmp.service.base4nfdi.de/terms/options/crt00" order="0"/>
+			<option dc:uri="https://dmp.service.base4nfdi.de/terms/options/crt01" order="1"/>
+			<option dc:uri="https://dmp.service.base4nfdi.de/terms/options/crt02" order="2"/>
+			<option dc:uri="https://dmp.service.base4nfdi.de/terms/options/crt03" order="3"/>
+			<option dc:uri="https://dmp.service.base4nfdi.de/terms/options/crt04" order="4"/>
+			<option dc:uri="https://rdmo.nfdi4chem.de/terms/options/crt06" order="5"/>
+			<option dc:uri="https://rdmo.nfdi4chem.de/terms/options/dr09" order="6"/>
+			<option dc:uri="https://dmp.service.base4nfdi.de/terms/options/crt05" order="7"/>
 		</options>
 		<conditions/>
 	</optionset>
@@ -2293,6 +2334,20 @@
 		<default_text lang="en"/>
 		<view_text lang="en"/>
 		<text lang="de">Langfristige Bewahrung der Daten</text>
+		<help lang="de"/>
+		<default_text lang="de"/>
+		<view_text lang="de"/>
+		<additional_input/>
+	</option>
+	<option dc:uri="https://rdmo.nfdi4chem.de/terms/options/crt06">
+		<uri_prefix>https://rdmo.nfdi4chem.de/terms</uri_prefix>
+		<uri_path>crt06</uri_path>
+		<dc:comment/>
+		<text lang="en">Data creation</text>
+		<help lang="en"/>
+		<default_text lang="en"/>
+		<view_text lang="en"/>
+		<text lang="de">Datenerfassung</text>
 		<help lang="de"/>
 		<default_text lang="de"/>
 		<view_text lang="de"/>
@@ -7719,6 +7774,8 @@ Wählen Sie als Datensatz eine logische Einheit Ihrer Forschungsdaten, für die 
 		<questions>
 			<question dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/questions/dmp4nfdi/v2-0-0/DMP/Dataset/rdadmp_is_reused" order="0"/>
 			<question dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/questions/dmp4nfdi/v2-0-0/DMP/Dataset/Host/rdadmp_pid_system" order="2"/>
+			<question dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/questions/dmp4nfdi/v2-0-0/DMP/Dataset/Alternate_identifier" order="3"/>
+			<question dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/questions/dmp4nfdi/v2-0-0/DMP/Dataset/dataset_description/related_identifier" order="4"/>
 		</questions>
 		<conditions/>
 	</page>
@@ -7746,10 +7803,11 @@ Wählen Sie als Datensatz eine logische Einheit Ihrer Forschungsdaten, für die 
 			<question dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/questions/dmp4nfdi/v2-0-0/DMP/Dataset/rdadmp_title" order="0"/>
 			<question dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/questions/dmp4nfdi/v2-0-0/DMP/Dataset/rdadmp_description" order="1"/>
 			<question dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/questions/dmp4nfdi/v2-0-0/DMP/Dataset/creator_name" order="2"/>
-			<question dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/questions/dmp4nfdi/v2-0-0/DMP/Dataset/Distribution/rdadmp_title" order="3"/>
-			<question dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/questions/dmp4nfdi/v2-0-0/DMP/Dataset/Distribution/rdadmp_format" order="4"/>
-			<question dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/questions/dmp4nfdi/v2-0-0/DMP/Dataset/Distribution/rdadmp_byte_size" order="5"/>
-			<question dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/questions/dataset/language" order="6"/>
+			<question dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/questions/dmp4nfdi/v2-0-0/DMP/Dataset/creation_date" order="3"/>
+			<question dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/questions/dmp4nfdi/v2-0-0/DMP/Dataset/Distribution/rdadmp_title" order="4"/>
+			<question dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/questions/dmp4nfdi/v2-0-0/DMP/Dataset/Distribution/rdadmp_format" order="5"/>
+			<question dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/questions/dmp4nfdi/v2-0-0/DMP/Dataset/Distribution/rdadmp_byte_size" order="6"/>
+			<question dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/questions/dataset/language" order="7"/>
 		</questions>
 		<conditions/>
 	</questionset>
@@ -7846,6 +7904,7 @@ Wählen Sie als Datensatz eine logische Einheit Ihrer Forschungsdaten, für die 
 		<unit/>
 		<width/>
 		<optionsets>
+			<optionset dc:uri="https://dmp.service.base4nfdi.de/terms/options/orcid_integration"/>
 			<optionset dc:uri="https://dmp.service.base4nfdi.de/terms/options/ror_integration"/>
 		</optionsets>
 		<conditions/>
@@ -7861,6 +7920,44 @@ Wählen Sie als Datensatz eine logische Einheit Ihrer Forschungsdaten, für die 
 		<uri_prefix>https://rdmorganiser.github.io/terms</uri_prefix>
 		<key>creator</key>
 		<path>project/dataset/creator</path>
+		<dc:comment/>
+		<parent dc:uri="https://rdmorganiser.github.io/terms/domain/project/dataset"/>
+	</attribute>
+	<question dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/questions/dmp4nfdi/v2-0-0/DMP/Dataset/creation_date">
+		<uri_prefix>https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog</uri_prefix>
+		<uri_path>dmp4nfdi/v2-0-0/DMP/Dataset/creation_date</uri_path>
+		<dc:comment/>
+		<attribute dc:uri="https://rdmorganiser.github.io/terms/domain/project/dataset/creation_date"/>
+		<is_collection>False</is_collection>
+		<is_optional>False</is_optional>
+		<help lang="en">Specifying a date: DD.MM.YYYY &lt;br&gt;
+Specifying a year: YYYY &lt;br&gt;
+Specifying a period: MM.YYYY–MM.YYYY &lt;br&gt;</help>
+		<text lang="en">Please specify the period or year in which the data was collected:</text>
+		<default_text lang="en"/>
+		<verbose_name lang="en"/>
+		<help lang="de">Angabe eines Datums: TT.MM.JJJJ &lt;br&gt;
+Angabe eines Jahres: JJJJ &lt;br&gt;
+Angabe eines Zeitraums: MM.JJJJ-MM.JJJJ &lt;br&gt;</help>
+		<text lang="de">Geben Sie den Entstehungszeitraum oder das -Jahr an, in dem die Daten erhoben wurden:</text>
+		<default_text lang="de"/>
+		<verbose_name lang="de"/>
+		<default_option/>
+		<default_external_id/>
+		<widget_type>text</widget_type>
+		<value_type>text</value_type>
+		<maximum/>
+		<minimum/>
+		<step/>
+		<unit/>
+		<width/>
+		<optionsets/>
+		<conditions/>
+	</question>
+	<attribute dc:uri="https://rdmorganiser.github.io/terms/domain/project/dataset/creation_date">
+		<uri_prefix>https://rdmorganiser.github.io/terms</uri_prefix>
+		<key>creation_date</key>
+		<path>project/dataset/creation_date</path>
 		<dc:comment/>
 		<parent dc:uri="https://rdmorganiser.github.io/terms/domain/project/dataset"/>
 	</attribute>
@@ -8389,8 +8486,8 @@ Bei reproduzierbaren Daten kommt ein weiterer Aspekt hinzu. Diese müssen nicht 
 		<dc:comment/>
 		<parent dc:uri="https://rdmorganiser.github.io/terms/domain/project/dataset"/>
 	</attribute>
-	<question dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/questions/dataset/language">
-		<uri_prefix>https://tudmo.ulb.tu-darmstadt.de/terms</uri_prefix>
+	<question dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/questions/dataset/language">
+		<uri_prefix>https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog</uri_prefix>
 		<uri_path>dataset/language</uri_path>
 		<dc:comment/>
 		<attribute dc:uri="https://rdmorganiser.github.io/terms/domain/project/dataset/language"/>
@@ -8810,6 +8907,88 @@ Andere Daten wiederum lassen sich per se nicht erneut erheben. Dies ist etwa bei
 		<view_text lang="de"/>
 		<additional_input>text</additional_input>
 	</option>
+	<question dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/questions/dmp4nfdi/v2-0-0/DMP/Dataset/Alternate_identifier">
+		<uri_prefix>https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog</uri_prefix>
+		<uri_path>dmp4nfdi/v2-0-0/DMP/Dataset/Alternate_identifier</uri_path>
+		<dc:comment/>
+		<attribute dc:uri="https://rdmorganiser.github.io/terms/domain/project/dataset/alternate_identifier/value"/>
+		<is_collection>False</is_collection>
+		<is_optional>False</is_optional>
+		<help lang="en"/>
+		<text lang="en">If a (persistent) identifier already exists for the data, please enter it here:</text>
+		<default_text lang="en"/>
+		<verbose_name lang="en"/>
+		<help lang="de"/>
+		<text lang="de">Exisitiert für die Daten bereits ein (persistenter) Identifikator, geben Sie diesen hier an:</text>
+		<default_text lang="de"/>
+		<verbose_name lang="de"/>
+		<default_option/>
+		<default_external_id/>
+		<widget_type>text</widget_type>
+		<value_type>text</value_type>
+		<maximum/>
+		<minimum/>
+		<step/>
+		<unit/>
+		<width/>
+		<optionsets/>
+		<conditions/>
+	</question>
+	<attribute dc:uri="https://rdmorganiser.github.io/terms/domain/project/dataset/alternate_identifier/value">
+		<uri_prefix>https://rdmorganiser.github.io/terms</uri_prefix>
+		<key>value</key>
+		<path>project/dataset/alternate_identifier/value</path>
+		<dc:comment/>
+		<parent dc:uri="https://rdmorganiser.github.io/terms/domain/project/dataset/alternate_identifier"/>
+	</attribute>
+	<attribute dc:uri="https://rdmorganiser.github.io/terms/domain/project/dataset/alternate_identifier">
+		<uri_prefix>https://rdmorganiser.github.io/terms</uri_prefix>
+		<key>alternate_identifier</key>
+		<path>project/dataset/alternate_identifier</path>
+		<dc:comment/>
+		<parent dc:uri="https://rdmorganiser.github.io/terms/domain/project/dataset"/>
+	</attribute>
+	<question dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/questions/dmp4nfdi/v2-0-0/DMP/Dataset/dataset_description/related_identifier">
+		<uri_prefix>https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog</uri_prefix>
+		<uri_path>dmp4nfdi/v2-0-0/DMP/Dataset/dataset_description/related_identifier</uri_path>
+		<dc:comment/>
+		<attribute dc:uri="https://rdmorganiser.github.io/terms/domain/project/dataset/related_identifier/value"/>
+		<is_collection>False</is_collection>
+		<is_optional>False</is_optional>
+		<help lang="en"/>
+		<text lang="en">If there are any supplementary materials, objects, publications or similar items related to the data that have a persistent identifier, you can enter it here:</text>
+		<default_text lang="en"/>
+		<verbose_name lang="en"/>
+		<help lang="de"/>
+		<text lang="de">Wenn es ergänzende oder mit den Daten in Verbindung stehende Materialien, Objekte, Publikationen o.ä. gibt, die einen persistenten Identifikator aufweisen, können Sie diesen hier angeben:</text>
+		<default_text lang="de"/>
+		<verbose_name lang="de"/>
+		<default_option/>
+		<default_external_id/>
+		<widget_type>text</widget_type>
+		<value_type>text</value_type>
+		<maximum/>
+		<minimum/>
+		<step/>
+		<unit/>
+		<width/>
+		<optionsets/>
+		<conditions/>
+	</question>
+	<attribute dc:uri="https://rdmorganiser.github.io/terms/domain/project/dataset/related_identifier/value">
+		<uri_prefix>https://rdmorganiser.github.io/terms</uri_prefix>
+		<key>value</key>
+		<path>project/dataset/related_identifier/value</path>
+		<dc:comment/>
+		<parent dc:uri="https://rdmorganiser.github.io/terms/domain/project/dataset/related_identifier"/>
+	</attribute>
+	<attribute dc:uri="https://rdmorganiser.github.io/terms/domain/project/dataset/related_identifier">
+		<uri_prefix>https://rdmorganiser.github.io/terms</uri_prefix>
+		<key>related_identifier</key>
+		<path>project/dataset/related_identifier</path>
+		<dc:comment/>
+		<parent dc:uri="https://rdmorganiser.github.io/terms/domain/project/dataset"/>
+	</attribute>
 	<page dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/questions/dmp4nfdi/v2-0-0/DMP/Dataset/Reused_Data">
 		<uri_prefix>https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog</uri_prefix>
 		<uri_path>dmp4nfdi/v2-0-0/DMP/Dataset/Reused_Data</uri_path>
