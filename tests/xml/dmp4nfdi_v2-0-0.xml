@@ -574,7 +574,10 @@
 		<questions>
 			<question dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/questions/dmp4nfdi/v2-0-0/DMP/Project/rdadmp_description" order="0"/>
 			<question dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/questions/dmp4nfdi/v2-0-0/DMP/Dataset/rdadmp_keyword" order="1"/>
-			<question dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/questions/dmp4nfdi/v2-0-0/DMP/Project/rdadmp_discipline" order="2"/>
+			<question dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/questions/dmp4nfdi/v2-0-0/DMP/Project/keywords/wikidata" order="2"/>
+			<question dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/questions/dmp4nfdi/v2-0-0/DMP/Project/keywords/ts" order="3"/>
+			<question dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/questions/dmp4nfdi/v2-0-0/DMP/Project/keywords/other" order="4"/>
+			<question dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/questions/dmp4nfdi/v2-0-0/DMP/Project/rdadmp_discipline" order="5"/>
 		</questions>
 		<conditions/>
 	</page>
@@ -774,6 +777,128 @@
 		<options/>
 		<conditions/>
 	</optionset>
+	<question dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/questions/dmp4nfdi/v2-0-0/DMP/Project/keywords/wikidata">
+		<uri_prefix>https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog</uri_prefix>
+		<uri_path>dmp4nfdi/v2-0-0/DMP/Project/keywords/wikidata</uri_path>
+		<dc:comment/>
+		<attribute dc:uri="https://rdmorganiser.github.io/terms/domain/project/research_question/keywords/wikidata"/>
+		<is_collection>True</is_collection>
+		<is_optional>True</is_optional>
+		<help lang="en"/>
+		<text lang="en">Wikidata keywords</text>
+		<default_text lang="en"/>
+		<verbose_name lang="en"/>
+		<help lang="de"/>
+		<text lang="de">Schlagwörter aus Wikidata</text>
+		<default_text lang="de"/>
+		<verbose_name lang="de"/>
+		<default_option/>
+		<default_external_id/>
+		<widget_type>select</widget_type>
+		<value_type>option</value_type>
+		<maximum/>
+		<minimum/>
+		<step/>
+		<unit/>
+		<width/>
+		<optionsets>
+			<optionset dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/options/keywords/wikidata"/>
+		</optionsets>
+		<conditions/>
+	</question>
+	<attribute dc:uri="https://rdmorganiser.github.io/terms/domain/project/research_question/keywords/wikidata">
+		<uri_prefix>https://rdmorganiser.github.io/terms</uri_prefix>
+		<key>wikidata</key>
+		<path>project/research_question/keywords/wikidata</path>
+		<dc:comment/>
+		<parent dc:uri="https://rdmorganiser.github.io/terms/domain/project/research_question/keywords"/>
+	</attribute>
+	<optionset dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/options/keywords/wikidata">
+		<uri_prefix>https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog</uri_prefix>
+		<uri_path>keywords/wikidata</uri_path>
+		<dc:comment/>
+		<provider_key>wikidata</provider_key>
+		<options/>
+		<conditions/>
+	</optionset>
+	<question dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/questions/dmp4nfdi/v2-0-0/DMP/Project/keywords/ts">
+		<uri_prefix>https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog</uri_prefix>
+		<uri_path>dmp4nfdi/v2-0-0/DMP/Project/keywords/ts</uri_path>
+		<dc:comment/>
+		<attribute dc:uri="https://rdmorganiser.github.io/terms/domain/project/research_question/keywords/ts"/>
+		<is_collection>True</is_collection>
+		<is_optional>True</is_optional>
+		<help lang="en"/>
+		<text lang="en">Terminology service keywords</text>
+		<default_text lang="en"/>
+		<verbose_name lang="en"/>
+		<help lang="de"/>
+		<text lang="de">Schlagwörter aus dem Terminologiedienst</text>
+		<default_text lang="de"/>
+		<verbose_name lang="de"/>
+		<default_option/>
+		<default_external_id/>
+		<widget_type>select</widget_type>
+		<value_type>option</value_type>
+		<maximum/>
+		<minimum/>
+		<step/>
+		<unit/>
+		<width/>
+		<optionsets>
+			<optionset dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/options/keywords/ts"/>
+		</optionsets>
+		<conditions/>
+	</question>
+	<attribute dc:uri="https://rdmorganiser.github.io/terms/domain/project/research_question/keywords/ts">
+		<uri_prefix>https://rdmorganiser.github.io/terms</uri_prefix>
+		<key>ts</key>
+		<path>project/research_question/keywords/ts</path>
+		<dc:comment/>
+		<parent dc:uri="https://rdmorganiser.github.io/terms/domain/project/research_question/keywords"/>
+	</attribute>
+	<optionset dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/options/keywords/ts">
+		<uri_prefix>https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog</uri_prefix>
+		<uri_path>keywords/ts</uri_path>
+		<dc:comment/>
+		<provider_key>ts4nfdi_entitysets</provider_key>
+		<options/>
+		<conditions/>
+	</optionset>
+	<question dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/questions/dmp4nfdi/v2-0-0/DMP/Project/keywords/other">
+		<uri_prefix>https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog</uri_prefix>
+		<uri_path>dmp4nfdi/v2-0-0/DMP/Project/keywords/other</uri_path>
+		<dc:comment/>
+		<attribute dc:uri="https://rdmorganiser.github.io/terms/domain/project/research_question/keywords/other"/>
+		<is_collection>True</is_collection>
+		<is_optional>True</is_optional>
+		<help lang="en"/>
+		<text lang="en">Other keywords</text>
+		<default_text lang="en"/>
+		<verbose_name lang="en"/>
+		<help lang="de"/>
+		<text lang="de">Weitere Schlagwörter</text>
+		<default_text lang="de"/>
+		<verbose_name lang="de"/>
+		<default_option/>
+		<default_external_id/>
+		<widget_type>text</widget_type>
+		<value_type>text</value_type>
+		<maximum/>
+		<minimum/>
+		<step/>
+		<unit/>
+		<width/>
+		<optionsets/>
+		<conditions/>
+	</question>
+	<attribute dc:uri="https://rdmorganiser.github.io/terms/domain/project/research_question/keywords/other">
+		<uri_prefix>https://rdmorganiser.github.io/terms</uri_prefix>
+		<key>other</key>
+		<path>project/research_question/keywords/other</path>
+		<dc:comment/>
+		<parent dc:uri="https://rdmorganiser.github.io/terms/domain/project/research_question/keywords"/>
+	</attribute>
 	<question dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/questions/dmp4nfdi/v2-0-0/DMP/Project/rdadmp_discipline">
 		<uri_prefix>https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog</uri_prefix>
 		<uri_path>dmp4nfdi/v2-0-0/DMP/Project/rdadmp_discipline</uri_path>
@@ -6544,7 +6669,7 @@ Aufschluss gibt auch die Seite der &lt;a href=&quot;https://wissenschaftliche-in
 		<uri_prefix>https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog</uri_prefix>
 		<uri_path>dmp4nfdi/v2-0-0/DMP/Dataset/Metadata/rdadmp_keywords</uri_path>
 		<dc:comment/>
-		<attribute dc:uri="https://rdmorganiser.github.io/terms/domain/project/dataset/metadata/search_keywords"/>
+		<attribute dc:uri="https://rdmorganiser.github.io/terms/domain/project/dataset/metadata/search_keywords_planned"/>
 		<is_collection>False</is_collection>
 		<is_optional>True</is_optional>
 		<help lang="en"/>
@@ -6573,7 +6698,14 @@ Aufschluss gibt auch die Seite der &lt;a href=&quot;https://wissenschaftliche-in
 		<uri_prefix>https://rdmorganiser.github.io/terms</uri_prefix>
 		<key>search_keywords</key>
 		<path>project/dataset/metadata/search_keywords</path>
-		<dc:comment>Added for the question &quot;Will search keywords be provided in the metadata to optimize the possibility for discovery and then potential re-use?&quot;, required in the Horizon Europe Data Management Plan Template, 05.05.2021, https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/horizon/temp-form/report/data-management-plan-template_he_en.docx</dc:comment>
+		<dc:comment>Search terms describing the dataset.</dc:comment>
+		<parent dc:uri="https://rdmorganiser.github.io/terms/domain/project/dataset/metadata"/>
+	</attribute>
+	<attribute dc:uri="https://rdmorganiser.github.io/terms/domain/project/dataset/metadata/search_keywords_planned">
+		<uri_prefix>https://rdmorganiser.github.io/terms</uri_prefix>
+		<key>search_keywords_planned</key>
+		<path>project/dataset/metadata/search_keywords_planned</path>
+		<dc:comment>Boolean answer about planned search keywords.</dc:comment>
 		<parent dc:uri="https://rdmorganiser.github.io/terms/domain/project/dataset/metadata"/>
 	</attribute>
 	<condition dc:uri="https://dmp.service.base4nfdi.de/terms/conditions/other_standards">
@@ -7775,7 +7907,11 @@ Wählen Sie als Datensatz eine logische Einheit Ihrer Forschungsdaten, für die 
 			<question dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/questions/dmp4nfdi/v2-0-0/DMP/Dataset/rdadmp_is_reused" order="0"/>
 			<question dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/questions/dmp4nfdi/v2-0-0/DMP/Dataset/Host/rdadmp_pid_system" order="2"/>
 			<question dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/questions/dmp4nfdi/v2-0-0/DMP/Dataset/Alternate_identifier" order="3"/>
-			<question dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/questions/dmp4nfdi/v2-0-0/DMP/Dataset/dataset_description/related_identifier" order="4"/>
+			<question dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/questions/dmp4nfdi/v2-0-0/DMP/Dataset/Alternate_identifier_type" order="4"/>
+			<question dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/questions/dmp4nfdi/v2-0-0/DMP/Dataset/dataset_description/related_identifier" order="5"/>
+			<question dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/questions/dmp4nfdi/v2-0-0/DMP/Dataset/dataset_description/related_identifier_type" order="6"/>
+			<question dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/questions/dmp4nfdi/v2-0-0/DMP/Dataset/dataset_description/related_identifier_relation_type" order="7"/>
+			<question dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/questions/dmp4nfdi/v2-0-0/DMP/Dataset/dataset_description/search_keywords" order="8"/>
 		</questions>
 		<conditions/>
 	</page>
@@ -7930,15 +8066,11 @@ Wählen Sie als Datensatz eine logische Einheit Ihrer Forschungsdaten, für die 
 		<attribute dc:uri="https://rdmorganiser.github.io/terms/domain/project/dataset/creation_date"/>
 		<is_collection>False</is_collection>
 		<is_optional>False</is_optional>
-		<help lang="en">Specifying a date: DD.MM.YYYY &lt;br&gt;
-Specifying a year: YYYY &lt;br&gt;
-Specifying a period: MM.YYYY–MM.YYYY &lt;br&gt;</help>
+		<help lang="en">Enter a date (DD.MM.YYYY or YYYY-MM-DD), a year (YYYY), or a period (MM.YYYY–MM.YYYY, e.g. 03.2024–06.2026).</help>
 		<text lang="en">Please specify the period or year in which the data was collected:</text>
 		<default_text lang="en"/>
 		<verbose_name lang="en"/>
-		<help lang="de">Angabe eines Datums: TT.MM.JJJJ &lt;br&gt;
-Angabe eines Jahres: JJJJ &lt;br&gt;
-Angabe eines Zeitraums: MM.JJJJ-MM.JJJJ &lt;br&gt;</help>
+		<help lang="de">Geben Sie ein Datum (TT.MM.JJJJ oder JJJJ-MM-TT), ein Jahr (JJJJ) oder einen Zeitraum (MM.JJJJ–MM.JJJJ, z. B. 03.2024–06.2026) ein.</help>
 		<text lang="de">Geben Sie den Entstehungszeitraum oder das -Jahr an, in dem die Daten erhoben wurden:</text>
 		<default_text lang="de"/>
 		<verbose_name lang="de"/>
@@ -8913,13 +9045,13 @@ Andere Daten wiederum lassen sich per se nicht erneut erheben. Dies ist etwa bei
 		<dc:comment/>
 		<attribute dc:uri="https://rdmorganiser.github.io/terms/domain/project/dataset/alternate_identifier/value"/>
 		<is_collection>False</is_collection>
-		<is_optional>False</is_optional>
+		<is_optional>True</is_optional>
 		<help lang="en"/>
 		<text lang="en">If a (persistent) identifier already exists for the data, please enter it here:</text>
 		<default_text lang="en"/>
 		<verbose_name lang="en"/>
 		<help lang="de"/>
-		<text lang="de">Exisitiert für die Daten bereits ein (persistenter) Identifikator, geben Sie diesen hier an:</text>
+		<text lang="de">Existiert für die Daten bereits ein (persistenter) Identifikator, geben Sie diesen hier an:</text>
 		<default_text lang="de"/>
 		<verbose_name lang="de"/>
 		<default_option/>
@@ -8954,7 +9086,7 @@ Andere Daten wiederum lassen sich per se nicht erneut erheben. Dies ist etwa bei
 		<dc:comment/>
 		<attribute dc:uri="https://rdmorganiser.github.io/terms/domain/project/dataset/related_identifier/value"/>
 		<is_collection>False</is_collection>
-		<is_optional>False</is_optional>
+		<is_optional>True</is_optional>
 		<help lang="en"/>
 		<text lang="en">If there are any supplementary materials, objects, publications or similar items related to the data that have a persistent identifier, you can enter it here:</text>
 		<default_text lang="en"/>
@@ -8989,6 +9121,859 @@ Andere Daten wiederum lassen sich per se nicht erneut erheben. Dies ist etwa bei
 		<dc:comment/>
 		<parent dc:uri="https://rdmorganiser.github.io/terms/domain/project/dataset"/>
 	</attribute>
+	<question dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/questions/dmp4nfdi/v2-0-0/DMP/Dataset/dataset_description/search_keywords">
+		<uri_prefix>https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog</uri_prefix>
+		<uri_path>dmp4nfdi/v2-0-0/DMP/Dataset/dataset_description/search_keywords</uri_path>
+		<dc:comment/>
+		<attribute dc:uri="https://rdmorganiser.github.io/terms/domain/project/dataset/metadata/search_keywords"/>
+		<is_collection>True</is_collection>
+		<is_optional>True</is_optional>
+		<help lang="en"/>
+		<text lang="en">Search keywords for this dataset</text>
+		<default_text lang="en"/>
+		<verbose_name lang="en"/>
+		<help lang="de"/>
+		<text lang="de">Suchbegriffe für diesen Datensatz</text>
+		<default_text lang="de"/>
+		<verbose_name lang="de"/>
+		<default_option/>
+		<default_external_id/>
+		<widget_type>text</widget_type>
+		<value_type>text</value_type>
+		<maximum/>
+		<minimum/>
+		<step/>
+		<unit/>
+		<width/>
+		<optionsets/>
+		<conditions/>
+	</question>
+	<question dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/questions/dmp4nfdi/v2-0-0/DMP/Dataset/Alternate_identifier_type">
+		<uri_prefix>https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog</uri_prefix>
+		<uri_path>dmp4nfdi/v2-0-0/DMP/Dataset/Alternate_identifier_type</uri_path>
+		<dc:comment/>
+		<attribute dc:uri="https://rdmorganiser.github.io/terms/domain/project/dataset/alternate_identifier/type"/>
+		<is_collection>False</is_collection>
+		<is_optional>True</is_optional>
+		<help lang="en">Enter a type for local identifiers, for example “Local accession number”.</help>
+		<text lang="en">What type of alternate identifier is this?</text>
+		<default_text lang="en"/>
+		<verbose_name lang="en"/>
+		<help lang="de">Geben Sie für lokale Identifikatoren einen Typ an, zum Beispiel „Lokale Zugangsnummer“.</help>
+		<text lang="de">Welchen Typ hat der alternative Identifikator?</text>
+		<default_text lang="de"/>
+		<verbose_name lang="de"/>
+		<default_option/>
+		<default_external_id/>
+		<widget_type>text</widget_type>
+		<value_type>text</value_type>
+		<maximum/>
+		<minimum/>
+		<step/>
+		<unit/>
+		<width/>
+		<optionsets/>
+		<conditions>
+			<condition dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/conditions/dataset/alternate_identifier_present"/>
+		</conditions>
+	</question>
+	<question dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/questions/dmp4nfdi/v2-0-0/DMP/Dataset/dataset_description/related_identifier_type">
+		<uri_prefix>https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog</uri_prefix>
+		<uri_path>dmp4nfdi/v2-0-0/DMP/Dataset/dataset_description/related_identifier_type</uri_path>
+		<dc:comment/>
+		<attribute dc:uri="https://rdmorganiser.github.io/terms/domain/project/dataset/related_identifier/type"/>
+		<is_collection>False</is_collection>
+		<is_optional>True</is_optional>
+		<help lang="en">RADAR export can infer a clear DOI, Handle, URL or URN if this field is left blank.</help>
+		<text lang="en">What type of identifier does the related resource have?</text>
+		<default_text lang="en"/>
+		<verbose_name lang="en"/>
+		<help lang="de">Beim RADAR-Export können eindeutige DOI, Handle, URL oder URN automatisch erkannt werden.</help>
+		<text lang="de">Welchen Identifikatortyp hat die verknüpfte Ressource?</text>
+		<default_text lang="de"/>
+		<verbose_name lang="de"/>
+		<default_option/>
+		<default_external_id/>
+		<widget_type>select</widget_type>
+		<value_type>option</value_type>
+		<maximum/>
+		<minimum/>
+		<step/>
+		<unit/>
+		<width/>
+		<optionsets>
+			<optionset dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/options/radar_related_identifier_types"/>
+		</optionsets>
+		<conditions>
+			<condition dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/conditions/dataset/related_identifier_present"/>
+		</conditions>
+	</question>
+	<question dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/questions/dmp4nfdi/v2-0-0/DMP/Dataset/dataset_description/related_identifier_relation_type">
+		<uri_prefix>https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog</uri_prefix>
+		<uri_path>dmp4nfdi/v2-0-0/DMP/Dataset/dataset_description/related_identifier_relation_type</uri_path>
+		<dc:comment/>
+		<attribute dc:uri="https://rdmorganiser.github.io/terms/domain/project/dataset/related_identifier/relation_type"/>
+		<is_collection>False</is_collection>
+		<is_optional>False</is_optional>
+		<help lang="en">Choose the relation from the dataset’s perspective. For example, choose “Cites” if the dataset cites the resource.</help>
+		<text lang="en">How does this dataset relate to the identified resource?</text>
+		<default_text lang="en"/>
+		<verbose_name lang="en"/>
+		<help lang="de">Wählen Sie die Beziehung aus Sicht des Datensatzes. Wählen Sie zum Beispiel „Zitiert“, wenn der Datensatz die Ressource zitiert.</help>
+		<text lang="de">In welcher Beziehung steht dieser Datensatz zur angegebenen Ressource?</text>
+		<default_text lang="de"/>
+		<verbose_name lang="de"/>
+		<default_option/>
+		<default_external_id/>
+		<widget_type>select</widget_type>
+		<value_type>option</value_type>
+		<maximum/>
+		<minimum/>
+		<step/>
+		<unit/>
+		<width/>
+		<optionsets>
+			<optionset dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/options/radar_relation_types"/>
+		</optionsets>
+		<conditions>
+			<condition dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/conditions/dataset/related_identifier_present"/>
+		</conditions>
+	</question>
+	<attribute dc:uri="https://rdmorganiser.github.io/terms/domain/project/dataset/alternate_identifier/type">
+		<uri_prefix>https://rdmorganiser.github.io/terms</uri_prefix>
+		<key>type</key>
+		<path>project/dataset/alternate_identifier/type</path>
+		<dc:comment/>
+		<parent dc:uri="https://rdmorganiser.github.io/terms/domain/project/dataset/alternate_identifier"/>
+	</attribute>
+	<attribute dc:uri="https://rdmorganiser.github.io/terms/domain/project/dataset/related_identifier/type">
+		<uri_prefix>https://rdmorganiser.github.io/terms</uri_prefix>
+		<key>type</key>
+		<path>project/dataset/related_identifier/type</path>
+		<dc:comment/>
+		<parent dc:uri="https://rdmorganiser.github.io/terms/domain/project/dataset/related_identifier"/>
+	</attribute>
+	<attribute dc:uri="https://rdmorganiser.github.io/terms/domain/project/dataset/related_identifier/relation_type">
+		<uri_prefix>https://rdmorganiser.github.io/terms</uri_prefix>
+		<key>relation_type</key>
+		<path>project/dataset/related_identifier/relation_type</path>
+		<dc:comment/>
+		<parent dc:uri="https://rdmorganiser.github.io/terms/domain/project/dataset/related_identifier"/>
+	</attribute>
+	<condition dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/conditions/dataset/alternate_identifier_present">
+		<uri_prefix>https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog</uri_prefix>
+		<uri_path>dataset/alternate_identifier_present</uri_path>
+		<dc:comment/>
+		<source dc:uri="https://rdmorganiser.github.io/terms/domain/project/dataset/alternate_identifier/value"/>
+		<relation>notempty</relation>
+		<target_text/>
+		<target_option/>
+	</condition>
+	<condition dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/conditions/dataset/related_identifier_present">
+		<uri_prefix>https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog</uri_prefix>
+		<uri_path>dataset/related_identifier_present</uri_path>
+		<dc:comment/>
+		<source dc:uri="https://rdmorganiser.github.io/terms/domain/project/dataset/related_identifier/value"/>
+		<relation>notempty</relation>
+		<target_text/>
+		<target_option/>
+	</condition>
+	<optionset dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/options/radar_related_identifier_types">
+		<uri_prefix>https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog</uri_prefix>
+		<uri_path>radar_related_identifier_types</uri_path>
+		<dc:comment/>
+		<provider_key/>
+		<options>
+			<option dc:uri="https://dmp.service.base4nfdi.de/terms/options/pid00" order="1"/>
+			<option dc:uri="https://dmp.service.base4nfdi.de/terms/options/pid01" order="2"/>
+			<option dc:uri="https://dmp.service.base4nfdi.de/terms/options/pid02" order="3"/>
+			<option dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/options/identifier_type/cstr" order="4"/>
+			<option dc:uri="https://dmp.service.base4nfdi.de/terms/options/pid03" order="5"/>
+			<option dc:uri="https://dmp.service.base4nfdi.de/terms/options/pid04" order="6"/>
+			<option dc:uri="https://dmp.service.base4nfdi.de/terms/options/pid05" order="7"/>
+			<option dc:uri="https://dmp.service.base4nfdi.de/terms/options/pid06" order="8"/>
+			<option dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/options/identifier_type/epic" order="9"/>
+			<option dc:uri="https://dmp.service.base4nfdi.de/terms/options/pid07" order="10"/>
+			<option dc:uri="https://dmp.service.base4nfdi.de/terms/options/pid08" order="11"/>
+			<option dc:uri="https://dmp.service.base4nfdi.de/terms/options/pid09" order="12"/>
+			<option dc:uri="https://dmp.service.base4nfdi.de/terms/options/pid10" order="13"/>
+			<option dc:uri="https://dmp.service.base4nfdi.de/terms/options/pid11" order="14"/>
+			<option dc:uri="https://dmp.service.base4nfdi.de/terms/options/pid12" order="15"/>
+			<option dc:uri="https://dmp.service.base4nfdi.de/terms/options/pid13" order="16"/>
+			<option dc:uri="https://dmp.service.base4nfdi.de/terms/options/pid14" order="17"/>
+			<option dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/options/identifier_type/raid" order="18"/>
+			<option dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/options/identifier_type/rrid" order="19"/>
+			<option dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/options/identifier_type/swhid" order="20"/>
+			<option dc:uri="https://dmp.service.base4nfdi.de/terms/options/pid15" order="21"/>
+			<option dc:uri="https://dmp.service.base4nfdi.de/terms/options/pid16" order="22"/>
+			<option dc:uri="https://dmp.service.base4nfdi.de/terms/options/pid17" order="23"/>
+			<option dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/options/identifier_type/w3id" order="24"/>
+		</options>
+		<conditions/>
+	</optionset>
+	<option dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/options/identifier_type/cstr">
+		<uri_prefix>https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog</uri_prefix>
+		<uri_path>identifier_type/cstr</uri_path>
+		<dc:comment/>
+		<text lang="en">CSTR</text>
+		<help lang="en"/>
+		<default_text lang="en"/>
+		<view_text lang="en"/>
+		<text lang="de">CSTR</text>
+		<help lang="de"/>
+		<default_text lang="de"/>
+		<view_text lang="de"/>
+		<additional_input/>
+	</option>
+	<option dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/options/identifier_type/epic">
+		<uri_prefix>https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog</uri_prefix>
+		<uri_path>identifier_type/epic</uri_path>
+		<dc:comment/>
+		<text lang="en">ePIC</text>
+		<help lang="en"/>
+		<default_text lang="en"/>
+		<view_text lang="en"/>
+		<text lang="de">ePIC</text>
+		<help lang="de"/>
+		<default_text lang="de"/>
+		<view_text lang="de"/>
+		<additional_input/>
+	</option>
+	<option dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/options/identifier_type/raid">
+		<uri_prefix>https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog</uri_prefix>
+		<uri_path>identifier_type/raid</uri_path>
+		<dc:comment/>
+		<text lang="en">RAiD</text>
+		<help lang="en"/>
+		<default_text lang="en"/>
+		<view_text lang="en"/>
+		<text lang="de">RAiD</text>
+		<help lang="de"/>
+		<default_text lang="de"/>
+		<view_text lang="de"/>
+		<additional_input/>
+	</option>
+	<option dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/options/identifier_type/rrid">
+		<uri_prefix>https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog</uri_prefix>
+		<uri_path>identifier_type/rrid</uri_path>
+		<dc:comment/>
+		<text lang="en">RRID</text>
+		<help lang="en"/>
+		<default_text lang="en"/>
+		<view_text lang="en"/>
+		<text lang="de">RRID</text>
+		<help lang="de"/>
+		<default_text lang="de"/>
+		<view_text lang="de"/>
+		<additional_input/>
+	</option>
+	<option dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/options/identifier_type/swhid">
+		<uri_prefix>https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog</uri_prefix>
+		<uri_path>identifier_type/swhid</uri_path>
+		<dc:comment/>
+		<text lang="en">SWHID</text>
+		<help lang="en"/>
+		<default_text lang="en"/>
+		<view_text lang="en"/>
+		<text lang="de">SWHID</text>
+		<help lang="de"/>
+		<default_text lang="de"/>
+		<view_text lang="de"/>
+		<additional_input/>
+	</option>
+	<option dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/options/identifier_type/w3id">
+		<uri_prefix>https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog</uri_prefix>
+		<uri_path>identifier_type/w3id</uri_path>
+		<dc:comment/>
+		<text lang="en">w3id</text>
+		<help lang="en"/>
+		<default_text lang="en"/>
+		<view_text lang="en"/>
+		<text lang="de">w3id</text>
+		<help lang="de"/>
+		<default_text lang="de"/>
+		<view_text lang="de"/>
+		<additional_input/>
+	</option>
+	<optionset dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/options/radar_relation_types">
+		<uri_prefix>https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog</uri_prefix>
+		<uri_path>radar_relation_types</uri_path>
+		<dc:comment/>
+		<provider_key/>
+		<options>
+			<option dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/options/relation_type/is_cited_by" order="1"/>
+			<option dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/options/relation_type/cites" order="2"/>
+			<option dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/options/relation_type/is_supplement_to" order="3"/>
+			<option dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/options/relation_type/is_supplemented_by" order="4"/>
+			<option dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/options/relation_type/is_continued_by" order="5"/>
+			<option dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/options/relation_type/continues" order="6"/>
+			<option dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/options/relation_type/describes" order="7"/>
+			<option dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/options/relation_type/is_described_by" order="8"/>
+			<option dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/options/relation_type/has_metadata" order="9"/>
+			<option dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/options/relation_type/is_metadata_for" order="10"/>
+			<option dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/options/relation_type/has_version" order="11"/>
+			<option dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/options/relation_type/is_version_of" order="12"/>
+			<option dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/options/relation_type/is_new_version_of" order="13"/>
+			<option dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/options/relation_type/is_previous_version_of" order="14"/>
+			<option dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/options/relation_type/is_part_of" order="15"/>
+			<option dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/options/relation_type/has_part" order="16"/>
+			<option dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/options/relation_type/is_published_in" order="17"/>
+			<option dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/options/relation_type/is_referenced_by" order="18"/>
+			<option dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/options/relation_type/references" order="19"/>
+			<option dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/options/relation_type/is_documented_by" order="20"/>
+			<option dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/options/relation_type/documents" order="21"/>
+			<option dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/options/relation_type/is_compiled_by" order="22"/>
+			<option dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/options/relation_type/compiles" order="23"/>
+			<option dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/options/relation_type/is_variant_form_of" order="24"/>
+			<option dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/options/relation_type/is_original_form_of" order="25"/>
+			<option dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/options/relation_type/is_identical_to" order="26"/>
+			<option dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/options/relation_type/is_reviewed_by" order="27"/>
+			<option dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/options/relation_type/reviews" order="28"/>
+			<option dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/options/relation_type/is_derived_from" order="29"/>
+			<option dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/options/relation_type/is_source_of" order="30"/>
+			<option dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/options/relation_type/requires" order="31"/>
+			<option dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/options/relation_type/is_required_by" order="32"/>
+			<option dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/options/relation_type/obsoletes" order="33"/>
+			<option dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/options/relation_type/is_obsoleted_by" order="34"/>
+			<option dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/options/relation_type/is_collected_by" order="35"/>
+			<option dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/options/relation_type/collects" order="36"/>
+			<option dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/options/relation_type/has_translation" order="37"/>
+			<option dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/options/relation_type/is_translation_of" order="38"/>
+		</options>
+		<conditions/>
+	</optionset>
+	<option dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/options/relation_type/is_cited_by">
+		<uri_prefix>https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog</uri_prefix>
+		<uri_path>relation_type/is_cited_by</uri_path>
+		<dc:comment/>
+		<text lang="en">Is cited by</text>
+		<help lang="en"/>
+		<default_text lang="en"/>
+		<view_text lang="en"/>
+		<text lang="de">Wird zitiert von</text>
+		<help lang="de"/>
+		<default_text lang="de"/>
+		<view_text lang="de"/>
+		<additional_input/>
+	</option>
+	<option dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/options/relation_type/cites">
+		<uri_prefix>https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog</uri_prefix>
+		<uri_path>relation_type/cites</uri_path>
+		<dc:comment/>
+		<text lang="en">Cites</text>
+		<help lang="en"/>
+		<default_text lang="en"/>
+		<view_text lang="en"/>
+		<text lang="de">Zitiert</text>
+		<help lang="de"/>
+		<default_text lang="de"/>
+		<view_text lang="de"/>
+		<additional_input/>
+	</option>
+	<option dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/options/relation_type/is_supplement_to">
+		<uri_prefix>https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog</uri_prefix>
+		<uri_path>relation_type/is_supplement_to</uri_path>
+		<dc:comment/>
+		<text lang="en">Supplements</text>
+		<help lang="en"/>
+		<default_text lang="en"/>
+		<view_text lang="en"/>
+		<text lang="de">Ergänzt</text>
+		<help lang="de"/>
+		<default_text lang="de"/>
+		<view_text lang="de"/>
+		<additional_input/>
+	</option>
+	<option dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/options/relation_type/is_supplemented_by">
+		<uri_prefix>https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog</uri_prefix>
+		<uri_path>relation_type/is_supplemented_by</uri_path>
+		<dc:comment/>
+		<text lang="en">Is supplemented by</text>
+		<help lang="en"/>
+		<default_text lang="en"/>
+		<view_text lang="en"/>
+		<text lang="de">Wird ergänzt durch</text>
+		<help lang="de"/>
+		<default_text lang="de"/>
+		<view_text lang="de"/>
+		<additional_input/>
+	</option>
+	<option dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/options/relation_type/is_continued_by">
+		<uri_prefix>https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog</uri_prefix>
+		<uri_path>relation_type/is_continued_by</uri_path>
+		<dc:comment/>
+		<text lang="en">Is continued by</text>
+		<help lang="en"/>
+		<default_text lang="en"/>
+		<view_text lang="en"/>
+		<text lang="de">Wird fortgesetzt durch</text>
+		<help lang="de"/>
+		<default_text lang="de"/>
+		<view_text lang="de"/>
+		<additional_input/>
+	</option>
+	<option dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/options/relation_type/continues">
+		<uri_prefix>https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog</uri_prefix>
+		<uri_path>relation_type/continues</uri_path>
+		<dc:comment/>
+		<text lang="en">Continues</text>
+		<help lang="en"/>
+		<default_text lang="en"/>
+		<view_text lang="en"/>
+		<text lang="de">Setzt fort</text>
+		<help lang="de"/>
+		<default_text lang="de"/>
+		<view_text lang="de"/>
+		<additional_input/>
+	</option>
+	<option dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/options/relation_type/describes">
+		<uri_prefix>https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog</uri_prefix>
+		<uri_path>relation_type/describes</uri_path>
+		<dc:comment/>
+		<text lang="en">Describes</text>
+		<help lang="en"/>
+		<default_text lang="en"/>
+		<view_text lang="en"/>
+		<text lang="de">Beschreibt</text>
+		<help lang="de"/>
+		<default_text lang="de"/>
+		<view_text lang="de"/>
+		<additional_input/>
+	</option>
+	<option dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/options/relation_type/is_described_by">
+		<uri_prefix>https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog</uri_prefix>
+		<uri_path>relation_type/is_described_by</uri_path>
+		<dc:comment/>
+		<text lang="en">Is described by</text>
+		<help lang="en"/>
+		<default_text lang="en"/>
+		<view_text lang="en"/>
+		<text lang="de">Wird beschrieben durch</text>
+		<help lang="de"/>
+		<default_text lang="de"/>
+		<view_text lang="de"/>
+		<additional_input/>
+	</option>
+	<option dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/options/relation_type/has_metadata">
+		<uri_prefix>https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog</uri_prefix>
+		<uri_path>relation_type/has_metadata</uri_path>
+		<dc:comment/>
+		<text lang="en">Has metadata</text>
+		<help lang="en"/>
+		<default_text lang="en"/>
+		<view_text lang="en"/>
+		<text lang="de">Hat Metadaten</text>
+		<help lang="de"/>
+		<default_text lang="de"/>
+		<view_text lang="de"/>
+		<additional_input/>
+	</option>
+	<option dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/options/relation_type/is_metadata_for">
+		<uri_prefix>https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog</uri_prefix>
+		<uri_path>relation_type/is_metadata_for</uri_path>
+		<dc:comment/>
+		<text lang="en">Is metadata for</text>
+		<help lang="en"/>
+		<default_text lang="en"/>
+		<view_text lang="en"/>
+		<text lang="de">Ist Metadatenbeschreibung für</text>
+		<help lang="de"/>
+		<default_text lang="de"/>
+		<view_text lang="de"/>
+		<additional_input/>
+	</option>
+	<option dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/options/relation_type/has_version">
+		<uri_prefix>https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog</uri_prefix>
+		<uri_path>relation_type/has_version</uri_path>
+		<dc:comment/>
+		<text lang="en">Has version</text>
+		<help lang="en"/>
+		<default_text lang="en"/>
+		<view_text lang="en"/>
+		<text lang="de">Hat Version</text>
+		<help lang="de"/>
+		<default_text lang="de"/>
+		<view_text lang="de"/>
+		<additional_input/>
+	</option>
+	<option dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/options/relation_type/is_version_of">
+		<uri_prefix>https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog</uri_prefix>
+		<uri_path>relation_type/is_version_of</uri_path>
+		<dc:comment/>
+		<text lang="en">Is a version of</text>
+		<help lang="en"/>
+		<default_text lang="en"/>
+		<view_text lang="en"/>
+		<text lang="de">Ist eine Version von</text>
+		<help lang="de"/>
+		<default_text lang="de"/>
+		<view_text lang="de"/>
+		<additional_input/>
+	</option>
+	<option dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/options/relation_type/is_new_version_of">
+		<uri_prefix>https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog</uri_prefix>
+		<uri_path>relation_type/is_new_version_of</uri_path>
+		<dc:comment/>
+		<text lang="en">Is a newer version of</text>
+		<help lang="en"/>
+		<default_text lang="en"/>
+		<view_text lang="en"/>
+		<text lang="de">Ist eine neuere Version von</text>
+		<help lang="de"/>
+		<default_text lang="de"/>
+		<view_text lang="de"/>
+		<additional_input/>
+	</option>
+	<option dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/options/relation_type/is_previous_version_of">
+		<uri_prefix>https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog</uri_prefix>
+		<uri_path>relation_type/is_previous_version_of</uri_path>
+		<dc:comment/>
+		<text lang="en">Is a previous version of</text>
+		<help lang="en"/>
+		<default_text lang="en"/>
+		<view_text lang="en"/>
+		<text lang="de">Ist eine frühere Version von</text>
+		<help lang="de"/>
+		<default_text lang="de"/>
+		<view_text lang="de"/>
+		<additional_input/>
+	</option>
+	<option dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/options/relation_type/is_part_of">
+		<uri_prefix>https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog</uri_prefix>
+		<uri_path>relation_type/is_part_of</uri_path>
+		<dc:comment/>
+		<text lang="en">Is part of</text>
+		<help lang="en"/>
+		<default_text lang="en"/>
+		<view_text lang="en"/>
+		<text lang="de">Ist Teil von</text>
+		<help lang="de"/>
+		<default_text lang="de"/>
+		<view_text lang="de"/>
+		<additional_input/>
+	</option>
+	<option dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/options/relation_type/has_part">
+		<uri_prefix>https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog</uri_prefix>
+		<uri_path>relation_type/has_part</uri_path>
+		<dc:comment/>
+		<text lang="en">Has part</text>
+		<help lang="en"/>
+		<default_text lang="en"/>
+		<view_text lang="en"/>
+		<text lang="de">Enthält als Teil</text>
+		<help lang="de"/>
+		<default_text lang="de"/>
+		<view_text lang="de"/>
+		<additional_input/>
+	</option>
+	<option dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/options/relation_type/is_published_in">
+		<uri_prefix>https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog</uri_prefix>
+		<uri_path>relation_type/is_published_in</uri_path>
+		<dc:comment/>
+		<text lang="en">Is published in</text>
+		<help lang="en"/>
+		<default_text lang="en"/>
+		<view_text lang="en"/>
+		<text lang="de">Ist veröffentlicht in</text>
+		<help lang="de"/>
+		<default_text lang="de"/>
+		<view_text lang="de"/>
+		<additional_input/>
+	</option>
+	<option dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/options/relation_type/is_referenced_by">
+		<uri_prefix>https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog</uri_prefix>
+		<uri_path>relation_type/is_referenced_by</uri_path>
+		<dc:comment/>
+		<text lang="en">Is referenced by</text>
+		<help lang="en"/>
+		<default_text lang="en"/>
+		<view_text lang="en"/>
+		<text lang="de">Wird referenziert von</text>
+		<help lang="de"/>
+		<default_text lang="de"/>
+		<view_text lang="de"/>
+		<additional_input/>
+	</option>
+	<option dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/options/relation_type/references">
+		<uri_prefix>https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog</uri_prefix>
+		<uri_path>relation_type/references</uri_path>
+		<dc:comment/>
+		<text lang="en">References</text>
+		<help lang="en"/>
+		<default_text lang="en"/>
+		<view_text lang="en"/>
+		<text lang="de">Referenziert</text>
+		<help lang="de"/>
+		<default_text lang="de"/>
+		<view_text lang="de"/>
+		<additional_input/>
+	</option>
+	<option dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/options/relation_type/is_documented_by">
+		<uri_prefix>https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog</uri_prefix>
+		<uri_path>relation_type/is_documented_by</uri_path>
+		<dc:comment/>
+		<text lang="en">Is documented by</text>
+		<help lang="en"/>
+		<default_text lang="en"/>
+		<view_text lang="en"/>
+		<text lang="de">Wird dokumentiert durch</text>
+		<help lang="de"/>
+		<default_text lang="de"/>
+		<view_text lang="de"/>
+		<additional_input/>
+	</option>
+	<option dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/options/relation_type/documents">
+		<uri_prefix>https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog</uri_prefix>
+		<uri_path>relation_type/documents</uri_path>
+		<dc:comment/>
+		<text lang="en">Documents</text>
+		<help lang="en"/>
+		<default_text lang="en"/>
+		<view_text lang="en"/>
+		<text lang="de">Dokumentiert</text>
+		<help lang="de"/>
+		<default_text lang="de"/>
+		<view_text lang="de"/>
+		<additional_input/>
+	</option>
+	<option dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/options/relation_type/is_compiled_by">
+		<uri_prefix>https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog</uri_prefix>
+		<uri_path>relation_type/is_compiled_by</uri_path>
+		<dc:comment/>
+		<text lang="en">Is compiled by</text>
+		<help lang="en"/>
+		<default_text lang="en"/>
+		<view_text lang="en"/>
+		<text lang="de">Wird zusammengestellt durch</text>
+		<help lang="de"/>
+		<default_text lang="de"/>
+		<view_text lang="de"/>
+		<additional_input/>
+	</option>
+	<option dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/options/relation_type/compiles">
+		<uri_prefix>https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog</uri_prefix>
+		<uri_path>relation_type/compiles</uri_path>
+		<dc:comment/>
+		<text lang="en">Compiles</text>
+		<help lang="en"/>
+		<default_text lang="en"/>
+		<view_text lang="en"/>
+		<text lang="de">Stellt zusammen</text>
+		<help lang="de"/>
+		<default_text lang="de"/>
+		<view_text lang="de"/>
+		<additional_input/>
+	</option>
+	<option dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/options/relation_type/is_variant_form_of">
+		<uri_prefix>https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog</uri_prefix>
+		<uri_path>relation_type/is_variant_form_of</uri_path>
+		<dc:comment/>
+		<text lang="en">Is a variant of</text>
+		<help lang="en"/>
+		<default_text lang="en"/>
+		<view_text lang="en"/>
+		<text lang="de">Ist eine Variante von</text>
+		<help lang="de"/>
+		<default_text lang="de"/>
+		<view_text lang="de"/>
+		<additional_input/>
+	</option>
+	<option dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/options/relation_type/is_original_form_of">
+		<uri_prefix>https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog</uri_prefix>
+		<uri_path>relation_type/is_original_form_of</uri_path>
+		<dc:comment/>
+		<text lang="en">Is the original form of</text>
+		<help lang="en"/>
+		<default_text lang="en"/>
+		<view_text lang="en"/>
+		<text lang="de">Ist die ursprüngliche Form von</text>
+		<help lang="de"/>
+		<default_text lang="de"/>
+		<view_text lang="de"/>
+		<additional_input/>
+	</option>
+	<option dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/options/relation_type/is_identical_to">
+		<uri_prefix>https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog</uri_prefix>
+		<uri_path>relation_type/is_identical_to</uri_path>
+		<dc:comment/>
+		<text lang="en">Is identical to</text>
+		<help lang="en"/>
+		<default_text lang="en"/>
+		<view_text lang="en"/>
+		<text lang="de">Ist identisch mit</text>
+		<help lang="de"/>
+		<default_text lang="de"/>
+		<view_text lang="de"/>
+		<additional_input/>
+	</option>
+	<option dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/options/relation_type/is_reviewed_by">
+		<uri_prefix>https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog</uri_prefix>
+		<uri_path>relation_type/is_reviewed_by</uri_path>
+		<dc:comment/>
+		<text lang="en">Is reviewed by</text>
+		<help lang="en"/>
+		<default_text lang="en"/>
+		<view_text lang="en"/>
+		<text lang="de">Wird rezensiert von</text>
+		<help lang="de"/>
+		<default_text lang="de"/>
+		<view_text lang="de"/>
+		<additional_input/>
+	</option>
+	<option dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/options/relation_type/reviews">
+		<uri_prefix>https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog</uri_prefix>
+		<uri_path>relation_type/reviews</uri_path>
+		<dc:comment/>
+		<text lang="en">Reviews</text>
+		<help lang="en"/>
+		<default_text lang="en"/>
+		<view_text lang="en"/>
+		<text lang="de">Rezensiert</text>
+		<help lang="de"/>
+		<default_text lang="de"/>
+		<view_text lang="de"/>
+		<additional_input/>
+	</option>
+	<option dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/options/relation_type/is_derived_from">
+		<uri_prefix>https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog</uri_prefix>
+		<uri_path>relation_type/is_derived_from</uri_path>
+		<dc:comment/>
+		<text lang="en">Is derived from</text>
+		<help lang="en"/>
+		<default_text lang="en"/>
+		<view_text lang="en"/>
+		<text lang="de">Ist abgeleitet von</text>
+		<help lang="de"/>
+		<default_text lang="de"/>
+		<view_text lang="de"/>
+		<additional_input/>
+	</option>
+	<option dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/options/relation_type/is_source_of">
+		<uri_prefix>https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog</uri_prefix>
+		<uri_path>relation_type/is_source_of</uri_path>
+		<dc:comment/>
+		<text lang="en">Is the source of</text>
+		<help lang="en"/>
+		<default_text lang="en"/>
+		<view_text lang="en"/>
+		<text lang="de">Ist Quelle von</text>
+		<help lang="de"/>
+		<default_text lang="de"/>
+		<view_text lang="de"/>
+		<additional_input/>
+	</option>
+	<option dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/options/relation_type/requires">
+		<uri_prefix>https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog</uri_prefix>
+		<uri_path>relation_type/requires</uri_path>
+		<dc:comment/>
+		<text lang="en">Requires</text>
+		<help lang="en"/>
+		<default_text lang="en"/>
+		<view_text lang="en"/>
+		<text lang="de">Benötigt</text>
+		<help lang="de"/>
+		<default_text lang="de"/>
+		<view_text lang="de"/>
+		<additional_input/>
+	</option>
+	<option dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/options/relation_type/is_required_by">
+		<uri_prefix>https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog</uri_prefix>
+		<uri_path>relation_type/is_required_by</uri_path>
+		<dc:comment/>
+		<text lang="en">Is required by</text>
+		<help lang="en"/>
+		<default_text lang="en"/>
+		<view_text lang="en"/>
+		<text lang="de">Wird benötigt von</text>
+		<help lang="de"/>
+		<default_text lang="de"/>
+		<view_text lang="de"/>
+		<additional_input/>
+	</option>
+	<option dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/options/relation_type/obsoletes">
+		<uri_prefix>https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog</uri_prefix>
+		<uri_path>relation_type/obsoletes</uri_path>
+		<dc:comment/>
+		<text lang="en">Supersedes</text>
+		<help lang="en"/>
+		<default_text lang="en"/>
+		<view_text lang="en"/>
+		<text lang="de">Ersetzt</text>
+		<help lang="de"/>
+		<default_text lang="de"/>
+		<view_text lang="de"/>
+		<additional_input/>
+	</option>
+	<option dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/options/relation_type/is_obsoleted_by">
+		<uri_prefix>https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog</uri_prefix>
+		<uri_path>relation_type/is_obsoleted_by</uri_path>
+		<dc:comment/>
+		<text lang="en">Is superseded by</text>
+		<help lang="en"/>
+		<default_text lang="en"/>
+		<view_text lang="en"/>
+		<text lang="de">Wird ersetzt durch</text>
+		<help lang="de"/>
+		<default_text lang="de"/>
+		<view_text lang="de"/>
+		<additional_input/>
+	</option>
+	<option dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/options/relation_type/is_collected_by">
+		<uri_prefix>https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog</uri_prefix>
+		<uri_path>relation_type/is_collected_by</uri_path>
+		<dc:comment/>
+		<text lang="en">Is collected by</text>
+		<help lang="en"/>
+		<default_text lang="en"/>
+		<view_text lang="en"/>
+		<text lang="de">Wird gesammelt von</text>
+		<help lang="de"/>
+		<default_text lang="de"/>
+		<view_text lang="de"/>
+		<additional_input/>
+	</option>
+	<option dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/options/relation_type/collects">
+		<uri_prefix>https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog</uri_prefix>
+		<uri_path>relation_type/collects</uri_path>
+		<dc:comment/>
+		<text lang="en">Collects</text>
+		<help lang="en"/>
+		<default_text lang="en"/>
+		<view_text lang="en"/>
+		<text lang="de">Sammelt</text>
+		<help lang="de"/>
+		<default_text lang="de"/>
+		<view_text lang="de"/>
+		<additional_input/>
+	</option>
+	<option dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/options/relation_type/has_translation">
+		<uri_prefix>https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog</uri_prefix>
+		<uri_path>relation_type/has_translation</uri_path>
+		<dc:comment/>
+		<text lang="en">Has translation</text>
+		<help lang="en"/>
+		<default_text lang="en"/>
+		<view_text lang="en"/>
+		<text lang="de">Hat Übersetzung</text>
+		<help lang="de"/>
+		<default_text lang="de"/>
+		<view_text lang="de"/>
+		<additional_input/>
+	</option>
+	<option dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/options/relation_type/is_translation_of">
+		<uri_prefix>https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog</uri_prefix>
+		<uri_path>relation_type/is_translation_of</uri_path>
+		<dc:comment/>
+		<text lang="en">Is a translation of</text>
+		<help lang="en"/>
+		<default_text lang="en"/>
+		<view_text lang="en"/>
+		<text lang="de">Ist eine Übersetzung von</text>
+		<help lang="de"/>
+		<default_text lang="de"/>
+		<view_text lang="de"/>
+		<additional_input/>
+	</option>
 	<page dc:uri="https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog/questions/dmp4nfdi/v2-0-0/DMP/Dataset/Reused_Data">
 		<uri_prefix>https://tudmo.ulb.tu-darmstadt.de/terms/radartestkatalog</uri_prefix>
 		<uri_path>dmp4nfdi/v2-0-0/DMP/Dataset/Reused_Data</uri_path>

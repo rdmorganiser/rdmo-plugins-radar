@@ -14,7 +14,7 @@ from rdmo.domain.models import Attribute
 from rdmo.management.imports import import_elements
 from rdmo.options.models import Option
 from rdmo.projects.models import Project, Snapshot, Value
-from rdmo.questions.models import Catalog, QuestionSet
+from rdmo.questions.models import Catalog, Question, QuestionSet
 
 from rdmo_radar.exports import RadarTemplateFrameworkCredentialsExportProvider as RadarCredentialsExportProvider
 from rdmo_radar.exports import RadarTemplateFrameworkExportProvider as RadarExportProvider
@@ -26,6 +26,7 @@ from rdmo_radar.metadata.fields import Coordinates
 from rdmo_radar.metadata.types import (
     FundingReference,
     Identifier,
+    Keyword,
     PersonOrOrganization,
     RadarMetadata,
     Resource,
@@ -481,7 +482,7 @@ def test_legacy_flat_layout_and_nested_creators_without_catalog(db):
     metadata = result.metadata
     assert metadata.title == 'Legacy dataset'
     assert metadata.resource.value == 'Legacy description'
-    assert [creator.name for creator in metadata.creators] == ['Doe, Jane']
+    assert metadata.creators == []
     assert metadata.funding_references[0].funder_name == 'Funder without ID'
 
 
@@ -616,3 +617,101 @@ def test_mapping_warnings_render_and_escape_answer_text(prototype):
     assert 'Radar Testdatensatz Nr 2' in html
     assert '&lt;script&gt;' in html
     assert '<script>' not in html
+
+
+def test_catalog_role_options_contacts_and_dataset_fields(prototype):
+    collector = Option.objects.get(uri='https://dmp.service.base4nfdi.de/terms/options/dr06')
+    creation = Option.objects.get(uri='https://rdmo.nfdi4chem.de/terms/options/crt06')
+    publisher = Option.objects.get(uri='https://rdmo.nfdi4chem.de/terms/options/dr09')
+    add_value(prototype, 'project/data_management/role', option=collector, set_prefix='0', collection_index=2)
+    add_value(prototype, 'project/data_management/role', 'RADAR', option=publisher, set_prefix='0', collection_index=3)
+    for index in (1, 10):
+        add_value(prototype, 'project/partner/ror', f'Institute {index}', set_prefix=str(index),
+                  external_id='0387prb75' if index == 1 else '018mejw64')
+        group = {'set_prefix': f'{index}|0', 'set_index': 4}
+        add_value(prototype, 'project/partner/given_name', 'Jane', **group)
+        add_value(prototype, 'project/partner/family_name', f'Example {index}', **group)
+        add_value(prototype, 'project/partner/role', option=creation, **group)
+        add_value(prototype, 'project/partner/role', 'via radar' if index == 10 else 'Zenodo',
+                  option=publisher, collection_index=1, **group)
+    add_value(prototype, 'project/dataset/creation_date', '03.2024-06.2026', set_prefix='0')
+    add_value(prototype, 'project/dataset/alternate_identifier/value', '10.1234/alternate')
+    add_value(prototype, 'project/dataset/related_identifier/value', 'https://example.org/data')
+    add_value(prototype, 'project/dataset/metadata/search_keywords', '1', value_type='boolean')
+    export = export_for(prototype)
+    result = read_metadata(export, 0)
+    first, second = result.metadata, read_metadata(export, 1).metadata
+    assert first.creators == second.creators
+    assert [creator.name for creator in first.creators] == ['Sandra', 'Example 1, Jane', 'Example 10, Jane']
+    assert first.creators[0].identifiers == [Identifier('0000-0003-0000-0000', 'ORCID')]
+    assert [creator.affiliations[0].name for creator in first.creators[1:]] == ['Institute 1', 'Institute 10']
+    assert first.creators[1].affiliations[0].identifier == 'https://ror.org/0387prb75'
+    assert first.publishers == second.publishers
+    assert [publisher.name for publisher in first.publishers] == ['Sandra', 'Example 10, Jane']
+    assert not first.publishers[1].identifiers
+    assert any('cannot carry an affiliation' in issue.reason for issue in result.issues)
+    assert first.production_year == "2024-2026"
+    assert second.production_year is None
+    assert first.alternate_identifiers == [Identifier('10.1234/alternate', 'DOI')]
+    assert not second.alternate_identifiers
+    assert not first.related_identifiers
+    assert any('relation_type' in issue.reason for issue in result.issues)
+    assert first.keywords == ['Schlagwort 1', 'Schlagwort 2', 'Schlagwort 3']
+
+
+def test_catalog_keyword_providers_and_identifier_questions(prototype):
+    project_keywords = 'project/research_question/keywords'
+    for suffix, provider, label, identifier in (
+        ('wikidata', 'wikidata', 'Water', 'Q283'),
+        ('ts', 'ts4nfdi_entitysets', 'Soil', 'https://example.org/terminology/soil'),
+    ):
+        path = f'{project_keywords}/{suffix}'
+        question = Question.objects.get(attribute__path=path)
+        assert (question.widget_type, question.value_type, question.is_collection) == ('select', 'option', True)
+        assert question.optionsets.get().provider_key == provider
+        add_value(prototype, path, label, external_id=identifier, value_type='option')
+    add_value(prototype, f'{project_keywords}/other', 'Free keyword')
+
+    search_keywords = 'project/dataset/metadata/search_keywords'
+    question = Question.objects.get(attribute__path=search_keywords)
+    assert (question.widget_type, question.value_type, question.is_collection) == ('text', 'text', True)
+    planned_path = f'{search_keywords}_planned'
+    assert Question.objects.get(attribute__path=planned_path).value_type == 'boolean'
+    add_value(prototype, planned_path, '1', value_type='boolean')
+    add_value(prototype, search_keywords, 'First dataset term')
+    add_value(prototype, search_keywords, 'Second dataset term', set_index=1)
+
+    alternate = 'project/dataset/alternate_identifier'
+    related = 'project/dataset/related_identifier'
+    type_question = Question.objects.get(attribute__path=f'{related}/type')
+    relation_question = Question.objects.get(attribute__path=f'{related}/relation_type')
+    assert type_question.is_optional
+    assert not relation_question.is_optional
+    isbn = type_question.optionsets.get().options.get(uri_path='pid08')
+    relation = relation_question.optionsets.get().options.get(uri_path='relation_type/is_supplement_to')
+    value = add_value(prototype, f'{related}/value', '9783161484100')
+    condition = relation_question.conditions.get()
+    assert not condition.resolve([], set_prefix='', set_index=0)
+    assert condition.resolve([value], set_prefix='', set_index=0)
+
+    add_value(prototype, f'{related}/type', option=isbn, value_type='option')
+    add_value(prototype, f'{related}/relation_type', option=relation, value_type='option')
+    add_value(prototype, f'{alternate}/value', 'Local-1')
+    add_value(prototype, f'{alternate}/type', 'Local accession number')
+    date_path = 'project/dataset/creation_date'
+    date_question = Question.objects.get(attribute__path=date_path)
+    assert (date_question.widget_type, date_question.value_type) == ('text', 'text')
+    add_value(prototype, date_path, '03.2024\u201306.2026', set_prefix='0')
+    export = export_for(prototype)
+    first, second = (read_metadata(export, index).metadata for index in (0, 1))
+    shared = [
+        'Schlagwort 1', 'Schlagwort 2', 'Schlagwort 3',
+        Keyword('Water', 'Other', value_uri='https://www.wikidata.org/entity/Q283'),
+        'Free keyword', Keyword('Soil', 'Other', value_uri='https://example.org/terminology/soil'),
+    ]
+    assert first.keywords == [*shared, 'First dataset term']
+    assert second.keywords == [*shared, 'Second dataset term']
+    assert first.production_year == '2024-2026'
+    assert first.alternate_identifiers == [Identifier('Local-1', 'Local accession number')]
+    assert first.related_identifiers == [Identifier('9783161484100', 'ISBN', 'IsSupplementTo')]
+    assert second.related_identifiers == []

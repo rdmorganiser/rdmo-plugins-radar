@@ -7,7 +7,7 @@ from `Project.description` nor write results to Template Framework Attributes. M
 remain visible. See [mapping selection](../README.md#mapping-selection) and the
 [profile contract](architecture.md#mapping-profiles-and-datasets).
 
-The export mapping includes the reviewed 27 October 2026 update to the Template Framework workbook.
+The December 2026 export revision builds on the 27 October 2026 Template Framework workbook.
 The source is `Mapping_radar-plugin_dmp-tf.xlsx - [neu]Mapping RADAR-RDMO-271026.csv`, reviewed on
 2026-10-28. The original subject crosswalk and regression inputs remain:
 
@@ -59,16 +59,19 @@ produce the existing storage-failure result page after confirmed creation rather
 | --- | --- |
 | Title | `project/dataset/title`, then the `project/dataset/id` collection label. |
 | Identifier | Existing `project/dataset/data_publication_pid` support; scheme from recognized `project/dataset/pids/system` options, including the exact DMP4NFDI `pid03` (DOI) and `pid06` (Handle) Option URIs. Only `DOI`, `Handle`, and `RADAR` are accepted as primary types. A populated PID with a missing, conflicting, or unsupported scheme is omitted with diagnostics. A planned system without an existing publication PID is recorded as skipped, without a scheme rejection. No identifier is invented. |
+| Production year | `project/dataset/creation_date`, reduced to one year or a year range. |
+| Alternate identifiers | `project/dataset/alternate_identifier/value` and sibling `type`. |
+| Related identifiers | `project/dataset/related_identifier/value`, sibling `type` and required `relation_type`. |
 | Subject areas | `project/research_field/title`; all 48 catalog DFG options mapped using the subject sheet. Every explicitly listed category is emitted, with duplicate entries removed. `Other` retains the original label. The uncertain Materials Engineering entry stays `Other`; workbook “Veterinary” uses the schema spelling `Veterinary Medicine`. The stray Jurisprudence note on the Economics row does not override its explicit Economics mapping. |
 | Resource | `project/dataset/description`. Optional `RESOURCE_TYPE_PATH` supplies a confirmed type source; its default is `None`. File/media formats never supply the resource type. Complete missing classifications in RADAR. |
 | Data sources | `project/dataset/creation_methods`: observations → `Observation`; polls/surveys → `Survey`; laboratory/social/field experiments → `Trial`; remaining choices → `Other`. Preserve labels and free text. Unknown choices produce a warning and retain their text as `Other`. |
 | Rights | `project/dataset/sharing/conditions`: CC-BY, CC-BY-NC, CC-BY-ND, CC-BY-SA, CC0, ODC-By, ODbL, and Other. Preserve additional text. Multiple distinct selections omit rights and report all selections for completion in RADAR. |
 | Rights holders | Use only `project/dataset/ipr/rightsholder` for export and import. Preserve ORCID/ROR provider identities alongside names during export; import writes names and warns about unsupported identity data. |
-| Publishers | `project/dataset/curation/responsible_person/name`: text or provider names, with ORCID/ROR identity when available. Responsibility Options are not publisher names. A custom publisher callable can replace this reader. |
+| Publishers | Project contacts with the publisher role and RADAR in the repository answer. |
 | Funding | Read name, grant-number, and programme fields grouped by answer coordinates. Split `project/funder/name` provider answers into funder name and identifier. Optional `project/funder/id/type` supplies an explicit identifier scheme; it never creates an identifier. `project/funder/id` remains a set marker. Existing programme-URL support remains available. |
-| Keywords | Combine `project/research_question/keywords` and `/keywords/gnd`. Free text stays untyped internally and exports with scheme `Other`. Pasted GND resolver URLs retain label (or URI), scheme, scheme URI, term URI and classification code. Deduplicate free text by trimmed text and GND terms by identity, preserving distinct terms with the same label. |
+| Keywords | Project free text, GND, Wikidata, other and terminology-service answers, then dataset search terms. See [keywords](#project-and-dataset-keywords). |
 | Software | The explicit `dmp4nfdi/v2-0-0/ur00` usage-requirement choice with free text → software name and `Resource Viewing`. Optional confirmed name/version Attributes can be configured in the TF field mapping. No parsing of versions from names. Missing version is reported. |
-| Creators | Prefer `project/dataset/owner/name`, `/given_name`, `/family_name`; fall back to established `project/dataset/creator/*`. Read provider identities and creator-linked affiliations. Project coordination organisations require a custom mapping. |
+| Creators | Project contacts selected by data collection roles. See the [role table](#december-2026-catalog-requirements). |
 | Contributors | Prefer `project/contributor/*`, retaining `project/partner/*` as fallback. Read actual names, structured names, person/entity Options, ORCID, organisation and ROR affiliation fields, including SMP autocomplete answers. Accept explicit recognized RADAR roles; unknown/conflicting roles become `Other` with a warning. An optional data-management reader appends people with one entry per role. Responsibility labels never become names. |
 | Language | `project/dataset/language`: recognized controlled Options, or supported language names/codes entered as text. Normalize to schema-valid ISO 639-3 codes; see the selection below. |
 | Other established fields | Preserve acronym as additional title, geolocation region, and `project/dataset/method` processing text when available. |
@@ -86,7 +89,7 @@ and Handle resolver links (`hdl.handle.net`) are normalized to bare identifiers 
 their explicitly selected schemes. Encoded path characters are decoded before validation.
 Malformed values, resolver links with queries/fragments, whitespace/control characters,
 markup and values incompatible with the XSD are omitted with mapping diagnostics.
-The exporter never looks up or infers a scheme, and records normalization against the
+The primary identifier reader never infers a scheme and records normalization against the
 original answer in provenance.
 
 Partially answered funding references retain their award data for draft completion.
@@ -94,6 +97,52 @@ If a reference lacks a usable funder name, the reader records a mapping issue an
 completeness check lists the missing name with its funding-reference number in both
 XML and REST previews. Such XML remains incomplete under the XSD until the name is supplied;
 these diagnostics do not introduce a new export block or manufacture a funder name.
+
+## December 2026 catalog requirements
+
+The external catalog maintains the questions and Options. The [test catalog](../tests/xml/dmp4nfdi_v2-0-0.xml)
+provides the questions and OptionSets for this mapping. The plugin reads their stored answers offline.
+
+| Field | Role Attribute | Exact Option URI |
+| --- | --- | --- |
+| Creator | `project/data_management/role` | `https://dmp.service.base4nfdi.de/terms/options/dr06` |
+| Creator | `project/partner/role` | `https://rdmo.nfdi4chem.de/terms/options/crt06` |
+| Publisher | Either role Attribute | `https://rdmo.nfdi4chem.de/terms/options/dr09` |
+
+For publishers, the additional text on that same selected Option must contain `RADAR` (case-insensitive).
+A contact can qualify for both fields. Every dataset receives the project contacts in data management
+then partner order. Exact duplicates and repeated identifiers within each field keep the first entry.
+Differing details for the same identifier produce a warning.
+
+Provide `project/data_management/name` or partner `given_name` and `family_name` in the same
+group as the role. Partner `name` can supply an alternative name. Both groups support `orcid`.
+Place `project/partner/ror` on the contact or its enclosing institution. Store the organization
+label together with its identifier. A named organization supplies a creator affiliation when
+a person is present and a standalone organization otherwise. An unnamed ROR produces a warning.
+RADAR publishers cannot carry affiliations. The export keeps the person and reports the omission.
+
+**Compatibility.** This replaces `project/dataset/owner/*`, `project/dataset/creator/*` and
+`project/dataset/curation/responsible_person/name` as default creator and publisher sources.
+Without qualifying roles these fields remain empty. Imports still write `project/dataset/creator/*`.
+Imported creators require matching project responsibilities or a custom reader to appear on re-export.
+Contributor selection stays independent.
+
+**Creation date.** The test catalog uses a text question so users can enter a date, a year or a period.
+Catalogs that collect single dates can use a date widget with a datetime value. The reader accepts
+ISO dates, `DD.MM.YYYY`, `YYYY` and `MM.YYYY-MM.YYYY` with a hyphen or en dash. For example, `03.2024–06.2026` becomes
+`2024-2026` and a period within 2026 becomes `2026`. Invalid or reversed dates and conflicting
+years produce a warning and no production year.
+
+**Additional identifiers.** The test catalog offers one alternate and one related identifier per dataset.
+The `/type` questions and `project/dataset/related_identifier/relation_type` appear when their
+corresponding `/value` is filled. The related type and relation questions use RADAR OptionSets.
+Keep each identifier, type and relation in the same set and collection index. For multiple
+entries repeat the whole set. Supply alternate types as case-sensitive free text or known Options.
+Related types and relations accept the plugin's controlled Options or exact RADAR XML vocabulary
+values such as `DOI` and `IsSupplementTo`. When the type is absent the reader recognizes DOI,
+Handle, URL and URN formats. A relation is always explicit. Incomplete groups produce diagnostics,
+and a related identifier needs a relation before it can export. Distinct relationships to a
+single resource remain separate.
 
 ## Optional resource classification and data-management contributors
 
@@ -195,9 +244,21 @@ Custom normalization does not expand the schemes allowed by a RADAR field or its
 
 ## Project and dataset keywords
 
-The TF mapping reads the established project keyword Attributes first. Optional dataset
-keyword Attributes can be appended with `keyword_reader(dataset_sources=...)` once their
-paths are known. Each pair supplies a `Source` and a scheme (`None` for free text,
+The default reader combines `project/research_question/keywords` with its `/gnd`, `/wikidata`,
+`/other` and `/ts` children, then reads `project/dataset/metadata/search_keywords`.
+The test catalog offers optional, repeatable dataset search terms. Its separate planning question
+stores a boolean under `project/dataset/metadata/search_keywords_planned`. Older boolean answers
+are skipped by the keyword reader. The catalog also includes GND, Wikidata, terminology-service
+and free-text questions in project scope. Install the `wikidata` and `ts4nfdi_entitysets` providers
+for live lookup and configure the terminology provider with the entity set for your deployment.
+
+Wikidata and terminology-service providers should store a label and concept URI in
+`Value.text` and `Value.external_id`. Wikidata Q IDs resolve locally to canonical entity URIs.
+Both sources export `Other` with `valueURI` where available and fall back to plain text.
+No ontology lookup is performed.
+
+Use `keyword_reader(dataset_sources=...)` to replace the dataset sources in a custom profile.
+Each pair supplies a `Source` and a scheme (`None` for free text,
 `GND` or `'GND'` for GND identifiers). For example, in a custom mapping module:
 
 ```python
@@ -227,10 +288,9 @@ dataset answers add nothing; answers from other datasets are excluded.
 
 Both XML and REST export the combined list: project sources first, then dataset sources
 in their configured order. The existing deduplication applies across all sources: free
-text by trimmed label, GND terms by identifier. The first occurrence wins; distinct GND
+text by trimmed label and identified terms by URI. The first occurrence wins. Distinct
 identifiers with the same label remain separate. Mapping provenance retains the source
-answers and records skipped duplicates. The default mapping configures no dataset
-keyword paths. Import continues to write labels to the established project Attribute.
+answers and records skipped duplicates. Import continues to write labels to the established project Attribute.
 
 ## Software sources
 
@@ -303,14 +363,13 @@ The supplied catalog has no explicit dataset-title, creator-name, language, geol
 rights-holder-name, dataset-method, or funder-ID attribute. Missing answers cannot be manufactured
 by the exporter. The prototype intentionally remains incomplete for publication.
 
-New mappings for production/publication dates, descriptive description types,
-related/alternate identifiers, inferred contributor roles and processing interpretations are
-deferred. Project dates do not become dataset production dates. `dataset/usage_description` is not
-treated as a processing statement. TS4NFDI and ontology metadata are deferred pending clarification of
-RADAR's requirements. Unsupported terminology identifiers retain their labels with a warning; they are
-not exported as GND. No catalog changes or answer migrations are required.
+Publication dates, description types, inferred contributor roles, processing interpretations
+and ontology enrichment remain deferred. Project dates do not supply dataset production years.
 
 ## 27 October 2026 Attribute audit
+
+This historical table records the October decisions. The [December revision](#december-2026-catalog-requirements)
+supersedes its creator and publisher rules and extends keyword and identifier handling.
 
 The CSV still marks several rows `n/a (2026)` and contains tentative comments. The approved update
 supports the following optional source paths when installations supply them; it does not create domain
@@ -338,8 +397,8 @@ column was an incorrect reference, not a supported legacy Attribute. It is neith
 If the correct IPR Attribute is not installed, export leaves rights holders unset and import reports
 the missing destination without creating an Attribute or migrating existing answers.
 
-Owner and contributor source families take precedence over legacy families when name-bearing answers
-are present. Both populated families produce a warning; fields are not joined across them. Ambiguous preferred Attribute
+For contributors, populated contributor names take priority over partner names.
+Both populated families produce a warning. Ambiguous preferred Attribute
 identities do not silently enable fallback. Names and identifiers remain associated through full answer
 coordinates and catalog ancestry; matching numeric indices alone do not establish a relationship.
 
@@ -416,9 +475,9 @@ the saved prototype plus the confirmed extra method found no clear loss in those
 | Gap in the downloaded document | Mapping or source limitation at observation time |
 | --- | --- |
 | Identifier and scheme | No populated dataset publication PID in the prototype; no identifier is invented. |
-| Creators | No established dataset-creator answers. Coordination and data-management names exist, but mapping them to creators or contributors is deferred. |
-| Publishers | No publisher reader in the current RDMO mapping. The adapters support publishers when supplied in canonical metadata. |
-| Production year | No agreed dataset production-date mapping. Project dates do not supply this value. |
+| Creators | The saved data management role is project manager, which does not establish a creator. |
+| Publishers | The saved answers contain no qualifying RADAR publisher role. |
+| Production year | The saved answers lack a dataset creation date. |
 | Resource type | Intentionally unset pending an agreed source; file formats are not resource types. |
 | Rights holders | No established rights-holder-name answers in the prototype. |
 
@@ -430,11 +489,7 @@ publication fields. The tests retain these warnings and allow draft XML download
 Other absent fields include contributors, typed descriptions, language, software,
 processing, geolocation, version, publication year, alternate/related identifiers, and
 related information. Funding has no award URL or persistent funder identifier here.
-Their absence alone does not demonstrate export loss: some lack populated established
-source answers and others have deferred mappings. In particular, coordination/data-management
-people and `project/dataset/usage_description` text are possible future mapping work,
-not inferred creators, contributor roles, abstracts, or processing statements.
-
-Regression tests remain offline and production mapping behavior is unchanged. The
+The saved project lacks the new identifier and date answers. Its data management role
+does not qualify for either creator or publisher. The draft comparison runs offline. The
 [contract notes](radar-api-contract.md#observed-authenticated-draft-export) distinguish
 the live descriptive-value evidence from the independently specified REST contract.
